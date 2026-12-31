@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Potongan SIPLah</title>
+<style>
+:root{--bg:#f6f6f5;--kartu:#fff;--teks:#1c1c1a;--teks2:#55554f;--garis:#e2e2de;--tepi:#8a8a83;--aksen:#14603f;--lembut:#efefec}
+*{box-sizing:border-box}
+body{font:15px/1.5 system-ui,sans-serif;margin:0 auto;padding:24px 16px;max-width:1200px;background:var(--bg);color:var(--teks);font-variant-numeric:tabular-nums}
+h1{font-size:22px;font-weight:600;margin:0 0 16px}
+h2{font-size:15px;font-weight:600;margin:0 0 8px}
+input,select,button{font:inherit;min-height:44px;padding:8px 12px;border:1px solid var(--tepi);border-radius:8px;min-width:0;background:var(--kartu);color:var(--teks)}
+button{cursor:pointer;font-weight:500;transition:background-color .15s,border-color .15s}
+button:hover{background:var(--lembut)}
+button.utama{background:var(--aksen);border-color:var(--aksen);color:#fff}
+button.utama:hover{background:#0f4a30}
+button.teks{border:0;background:none;padding:8px;color:var(--teks2);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--aksen);outline-offset:2px}
+#judul{width:100%;font-size:17px;font-weight:600;margin:8px 0;border-color:transparent;background:none;padding-left:0}
+#judul:hover,#judul:focus{border-color:var(--tepi);padding-left:12px;background:var(--kartu)}
+.kartu,form#f{background:var(--kartu);border:1px solid var(--garis);border-radius:12px;padding:16px}
+form#f{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin:8px 0 16px}
+label{font-size:13px;color:var(--teks2);display:grid;gap:4px}
+label input,label select{font-size:15px;color:var(--teks)}
+.hasil{grid-column:1/-1;font-weight:600}
+details{grid-column:1/-1;font-size:13px;color:var(--teks2)}
+summary{cursor:pointer;padding:8px 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.bar select{flex:1;text-overflow:ellipsis}
+.wrap{overflow-x:auto}
+body>.wrap{background:var(--kartu);border:1px solid var(--garis);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--garis);padding:4px 6px;height:48px;text-align:right;white-space:nowrap}
+th{font-weight:500;color:var(--teks2);background:var(--lembut);white-space:normal;line-height:1.3}
+.kiri{text-align:left}
+td small{display:block;color:var(--teks2);white-space:normal}
+tfoot td{font-weight:600;border-top:1px solid var(--teks);border-bottom:0}
+td.aksi{padding:0 4px}
+.tiga{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:16px 0;align-items:start}
+.kartu form{display:flex;gap:8px;margin-top:12px}
+.kartu form input{flex:1;width:0}
+.kartu td{padding-left:0}
+.kartu td:first-child{white-space:normal}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:16px 0 0}
+dd{margin:0;text-align:right}
+.akhir{font-size:20px;font-weight:600;color:var(--aksen);border-top:1px solid var(--teks);padding-top:12px}
+dd.akhir{text-decoration:underline double;text-underline-offset:6px}
+.minus{color:#a52a1f}
+@media(max-width:600px){body{padding:16px 12px}form#f{grid-template-columns:1fr 1fr}.penuh{grid-column:1/-1}#judul{font-size:14px;text-overflow:ellipsis}}
+body.terkunci>:not(#kunci){display:none!important}
+#kunci{display:none;max-width:320px;margin:10vh auto}
+body.terkunci>#kunci{display:grid;gap:12px}
+#kunci input{font-size:24px;text-align:center;letter-spacing:8px}
+#akun{display:flex;gap:8px;flex-wrap:wrap}
+#akun[hidden]{display:none}
+#akun h2{width:100%}
+#akun input{flex:1;min-width:200px}
+#statusAwan{font-size:13px;color:var(--teks2);margin:0 0 8px}
+#galat{color:#a52a1f;min-height:1.5em;margin:0}
+@media print{
+  #statusAwan{display:none}
+  @page{size:A4 landscape;margin:12mm}
+  body{background:#fff;padding:0;max-width:none}
+  form,.bar,.aksi,form#f{display:none!important}
+  #judul{border:0;padding:0}
+  .wrap{overflow:visible}
+  body>.wrap,.kartu{border-color:#999;border-radius:0}
+  table{font-size:11px}
+  th,td{height:auto;padding:3px 6px}
+  .tiga{grid-template-columns:repeat(3,1fr)}
+  .kartu{break-inside:avoid;font-size:11px}
+  h1,.aksi{display:none}
+  #judul{margin:0 0 4px;min-height:0}
+  body{line-height:1.3}
+  th,td{padding:2px 6px}
+  .tiga{margin:8px 0;gap:8px}
+  .kartu{padding:8px}
+  .kartu h2{margin:0;font-size:12px}
+  dl{margin:4px 0 0;gap:1px 16px}
+  label{display:flex;gap:8px;align-items:center}
+  label input{border:0;min-height:0;padding:0;font-size:11px}
+  .akhir{font-size:14px;padding-top:4px}
+}
+</style>
+</head>
+<body class="terkunci">
+<form id="kunci" class="kartu" autocomplete="off">
+  <h1>Potongan SIPLah</h1>
+  <label><span id="labelPin">PIN</span><input id="pin" type="password" inputmode="numeric" maxlength="6" required></label>
+  <label id="ulangBaris">Ulangi PIN<input id="pin2" type="password" inputmode="numeric" maxlength="6"></label>
+  <p id="galat" role="alert"></p>
+  <button class="utama" id="masuk">Masuk</button>
+  <button type="button" class="teks" id="lupa">Lupa PIN</button>
+</form>
+<h1>Potongan SIPLah</h1>
+<p id="statusAwan" role="status"></p>
+<form id="akun" class="kartu" hidden>
+  <h2>Masuk akun untuk sinkron antar perangkat</h2>
+  <input id="email" type="email" placeholder="Email" aria-label="Email" autocomplete="username" required>
+  <input id="sandi" type="password" placeholder="Kata sandi" aria-label="Kata sandi" autocomplete="current-password" required>
+  <button class="utama">Masuk akun</button>
+</form>
+<div class="bar">
+  <select id="lap" aria-label="Pilih laporan"></select>
+  <button type="button" id="baru">Laporan baru</button>
+</div>
+<input id="judul" aria-label="Judul laporan">
+
+<form id="f">
+  <label>Tanggal<input name="tanggal" placeholder="contoh 19/09"></label>
+  <label class="penuh">Nama barang<input name="barang"></label>
+  <label>Harga belanja (Rp)<input name="harga" inputmode="numeric" placeholder="5000000"></label>
+  <label>Jenis harga<select name="jenis"><option value="termasuk">Sudah termasuk PPN</option><option value="belum">Belum termasuk PPN</option></select></label>
+  <label>Jasa admin<select name="persen"><option value="2.5">2,5%</option><option value="4">4%</option><option value="5" selected>5%</option></select></label>
+  <label>PPN<input name="ppn" inputmode="numeric"></label>
+  <label>PPh 22<input name="pph" inputmode="numeric"></label>
+  <label>Biaya penanganan<input name="tangan" inputmode="numeric"></label>
+  <label>Jasa admin (Rp)<input name="admin" inputmode="numeric"></label>
+  <details><summary>Rumus hitungan</summary>Harga sudah termasuk PPN. PPN = harga × 11/111. PPh 22 = 0,5% × (harga × 100/111). Jasa admin = persen × harga.</details>
+  <div class="hasil" id="hasil" aria-live="polite"></div>
+  <button id="simpan" class="utama">Simpan</button>
+  <button type="button" id="batal">Kosongkan</button>
+</form>
+
+<div class="bar">
+  <button type="button" id="kunciLagi">Kunci</button>
+  <button type="button" id="keluar" hidden>Keluar akun</button>
+  <button type="button" id="cetak">Cetak / PDF</button>
+  <button type="button" id="unduh">Unduh cadangan</button>
+  <button type="button" id="pulih">Pulihkan cadangan</button>
+  <input type="file" id="file" accept=".json" hidden>
+</div>
+
+<div class="wrap" tabindex="0" role="region" aria-label="Tabel transaksi, angka dalam rupiah"><table>
+  <thead><tr><th>No</th><th class="kiri">Tanggal, barang</th><th>Harga</th><th>PPN</th><th>PPh 22</th><th>Penanganan</th><th>Jasa admin</th><th>Total potongan</th><th>Pengembalian</th><th class="aksi"><span>Aksi</span></th></tr></thead>
+  <tbody id="isi"></tbody>
+  <tfoot id="kaki"></tfoot>
+</table></div>
+
+<div class="tiga" id="daftar"></div>
+<section class="kartu"><h2>Ringkasan</h2>
+  <label>Uang SD awal (Rp)<input id="awal" inputmode="numeric"></label>
+  <dl id="ringkas" aria-live="polite"></dl>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+<script>
+// kunci publishable memang boleh publik; data dijaga RLS di tabel potongan_siplah
+const SUPA_URL = 'https://uksmsaepdfvqsswhmpcs.supabase.co';
+const SUPA_KEY = 'sb_publishable_M9wqJ8F-J5VnrRL4mNQrHA_c-7TL6Gu';
+const K = 'potonganSiplah';
+const POT = ['ppn','pph','tangan','admin'];
+const angka = v => Number(String(v).replace(/\D/g,'')) || 0;
+const rp = n => (n < 0 ? '-' : '') + 'Rp' + Math.abs(n).toLocaleString('id-ID');
+const num = n => n.toLocaleString('id-ID');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const total = r => POT.reduce((a,k) => a + r[k], 0);
+
+function hitung(harga, jenis, persen = 5){
+  if (!harga) return {ppn:0, pph:0, tangan:0, admin:0};
+  const dpp = jenis === 'belum' ? harga : harga * 100 / 111;
+  return {
+    ppn: Math.round(dpp * 11 / 100),
+    pph: Math.floor(dpp * 5 / 1000),
+    tangan: 10000,
+    admin: Math.round(harga * persen / 100)
+  };
+}
+
+// contoh dari tabel Bapak: [tanggal, ppn, pph, penanganan, admin]
+const CONTOH = [
+  ['1909',45720,2057,10000,22860], ['2209',36000,1620,10000,18000], ['',317120,14,10000,100250],
+  ['',246234,11182,10000,124400], ['',19820,900,10000,10000], ['',293008,13317,10000,147825],
+  ['',146668,6666,10000,74000], ['',45720,2057,10000,22860], ['',360000,1620,10000,18000],
+  ['',7434,337,10000,3750], ['',0,0,0,64143], ['',0,0,0,64143], ['',0,0,0,153662]
+].map(([tanggal,ppn,pph,tangan,admin]) => ({tanggal, barang:'', harga:0, jenis:'termasuk', ppn, pph, tangan, admin}));
+
+const DAFTAR = {perangko:'Belanja Perangko', atk:'ATK + Cetak', pajak:'Bayar Pajak'};
+const laporan = (judul, baris=[]) => ({judul, baris, perangko:[], atk:[], pajak:[], awal:0});
+const T2025 = Object.assign(laporan('BELANJA SIPLAH SDN KALISARI TAHUN ANGGARAN 2025 TAHAP 1', [
+  ['2502',375416,19260,70000,211400], ['2602',331388,15060,20000,167188], ['1003',617165,28010,35000,311000],
+  ['1504',544940,24765,70000,274933], ['1306',403317,20305,80000,223250], ['1606',400012,20379,50000,223813],
+  ['1806',39640,4001,20000,42000], ['2406',0,2200,5000,22000], ['2606',109620,4980,10000,55293]
+].map(([tanggal,ppn,pph,tangan,admin]) => ({tanggal, barang:'', harga:0, jenis:'termasuk', ppn, pph, tangan, admin}))), {
+  perangko: Array.from({length:9}, () => ({ket:'Perangko', n:12500})),
+  atk: [['Cetak pajak',19000],['Lem',3000],['FC pajak',14500],['Snelhecter',15000],['Odner',25000]].map(([ket,n]) => ({ket,n})),
+  pajak: [{ket:'Bayar pajak', n:227400}],
+  awal: 5800000
+});
+const T2026 = laporan('BELANJA SIPLAH SDN KALISARI TAHUN ANGGARAN 2026 TAHAP 1', CONTOH);
+
+const jumlah = a => a.reduce((t,x) => t + x.n, 0);
+function ringkasan(L){
+  const potong = L.baris.reduce((a,r) => a + total(r), 0);
+  const keluar = potong + jumlah(L.perangko) + jumlah(L.atk) + jumlah(L.pajak);
+  return {potong, keluar, sisa: L.awal - keluar};
+}
+
+// uji mandiri: harus sama dengan tabel asli
+console.assert(ringkasan(T2026).potong === 2481387, 'total 2026 salah');
+console.assert(ringkasan(T2025).potong === 4851335 && ringkasan(T2025).sisa === 532265, 'total 2025 salah');
+console.assert(total(hitung(5000000,'termasuk')) === 778017, 'hitungan 5 juta salah');
+// sheet 5 Des: PPh dan admin 4% pas, PPN beda paling banyak 5 rupiah
+[[1145000,113470,5157,45800],[3695000,366175,16644,147800],[2320000,229912,10450,92800]].forEach(([h,ppn,pph,adm]) => {
+  const r = hitung(h,'termasuk',4);
+  console.assert(r.pph === pph && r.admin === adm && Math.abs(r.ppn - ppn) <= 5, 'rumus beda ' + h);
+});
+
+const barisSah = r => r && POT.every(k => Number.isFinite(r[k])) && Number.isFinite(r.harga);
+const sah = L => L && Array.isArray(L.baris) && L.baris.every(barisSah) && Number.isFinite(L.awal) &&
+  Object.keys(DAFTAR).every(k => Array.isArray(L[k]) && L[k].every(x => x && Number.isFinite(x.n)));
+// format lama {judul, baris} dipertahankan, lalu contoh 2025 ditambahkan
+function naik(d){
+  if (d && Array.isArray(d.baris)) d = {aktif:1, lap:[{...laporan(d.judul), baris:d.baris}, structuredClone(T2025)]};
+  return d && Array.isArray(d.lap) && d.lap.length && d.lap.every(sah) && d.lap[d.aktif] ? d : null;
+}
+
+let data = {aktif:1, lap:[T2026, T2025]};
+let rusak = false;
+try {
+  const s = localStorage.getItem(K);
+  if (s) { const d = naik(JSON.parse(s)); if (d) data = d; else rusak = true; }
+} catch(e) { rusak = true; }
+if (rusak) alert('Data tersimpan tidak terbaca. Pulihkan dari file cadangan.');
+const L = () => data.lap[data.aktif];
+
+const f = document.getElementById('f'), el = f.elements;
+const judul = document.getElementById('judul');
+let edit = -1;
+
+function simpan(){
+  if (rusak) { if (!confirm('Data lama tidak terbaca dan akan ditimpa. Lanjutkan?')) return; rusak = false; }
+  try { localStorage.setItem(K, JSON.stringify(data)); }
+  catch(e) { alert('Gagal menyimpan di perangkat ini. Segera tekan "Unduh cadangan".'); }
+  kirim();
+}
+
+function pratinjau(){
+  const t = POT.reduce((a,k) => a + angka(el[k].value), 0), h = angka(el.harga.value);
+  document.getElementById('hasil').textContent = 'Total potongan: ' + rp(t) + (h ? '  |  Pengembalian: ' + rp(h - t) : '');
+}
+
+function tampil(){
+  judul.value = L().judul;
+  document.getElementById('lap').innerHTML = data.lap.map((x,i) => `<option value="${i}">${esc(x.judul)}</option>`).join('');
+  document.getElementById('lap').value = data.aktif;
+  document.getElementById('awal').value = L().awal || '';
+  document.getElementById('daftar').innerHTML = Object.entries(DAFTAR).map(([k,nama]) => `<section class="kartu"><h2>${nama}</h2>
+    <div class="wrap"><table><tbody>${L()[k].map((x,i) => `<tr><td class="kiri">${esc(x.ket)}</td><td>${rp(x.n)}</td><td class="aksi"><button type="button" class="teks" data-k="${k}" data-i="${i}" aria-label="Hapus ${esc(x.ket)}">Hapus</button></td></tr>`).join('')}</tbody>
+    <tfoot><tr><td class="kiri">Total</td><td>${rp(jumlah(L()[k]))}</td><td class="aksi"></td></tr></tfoot></table></div>
+    <form data-k="${k}"><input name="ket" aria-label="Keterangan ${nama}" placeholder="Keterangan" required><input name="n" aria-label="Jumlah ${nama}" placeholder="Rp" inputmode="numeric" required><button>Tambah</button></form></section>`).join('');
+  const R = ringkasan(L());
+  document.getElementById('ringkas').innerHTML = [['Potongan SIPLah',R.potong], ...Object.entries(DAFTAR).map(([k,n]) => [n, jumlah(L()[k])]), ['Total keluar',R.keluar]]
+    .map(([n,v]) => `<dt>${n}</dt><dd>${rp(v)}</dd>`).join('') +
+    `<dt class="akhir">Uang SD akhir</dt><dd class="akhir ${R.sisa < 0 ? 'minus' : ''}">${rp(R.sisa)}</dd>`;
+  document.getElementById('isi').innerHTML = L().baris.map((r,i) => `<tr>
+    <td>${i+1}</td><td class="kiri">${esc(r.tanggal)}<small>${esc(r.barang)}</small></td><td>${r.harga ? num(r.harga) : '-'}</td>
+    ${POT.map(k => `<td>${num(r[k])}</td>`).join('')}
+    <td><b>${num(total(r))}</b></td><td>${r.harga ? num(r.harga - total(r)) : '-'}</td>
+    <td class="aksi"><button type="button" class="teks" data-ubah="${i}">Ubah</button><button type="button" class="teks" data-hapus="${i}">Hapus</button></td></tr>`).join('');
+  const jml = k => L().baris.reduce((a,r) => a + r[k], 0);
+  const berharga = L().baris.filter(r => r.harga);
+  const semua = L().baris.reduce((a,r) => a + total(r), 0);
+  document.getElementById('kaki').innerHTML = `<tr><td colspan="2" class="kiri">Total (Rp)</td><td>${berharga.length ? num(jml('harga')) : '-'}</td>
+    ${POT.map(k => `<td>${num(jml(k))}</td>`).join('')}<td>${num(semua)}</td>
+    <td>${berharga.length ? num(berharga.reduce((a,r) => a + r.harga - total(r), 0)) : '-'}</td><td class="aksi"></td></tr>`;
+}
+
+function kosongkan(){ f.reset(); edit = -1; document.getElementById('simpan').textContent = 'Simpan'; pratinjau(); }
+
+f.addEventListener('input', e => {
+  const n = e.target.name;
+  if (n === 'harga' || ((n === 'jenis' || n === 'persen') && angka(el.harga.value))) {
+    const h = hitung(angka(el.harga.value), el.jenis.value, +el.persen.value);
+    POT.forEach(k => el[k].value = h[k]);
+  }
+  pratinjau();
+});
+
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const r = {tanggal: el.tanggal.value.trim(), barang: el.barang.value.trim(), harga: angka(el.harga.value), jenis: el.jenis.value, persen: +el.persen.value};
+  POT.forEach(k => r[k] = angka(el[k].value));
+  if (!total(r)) return alert('Isi harga atau minimal satu potongan.');
+  if (edit < 0) L().baris.push(r); else L().baris[edit] = r;
+  simpan(); kosongkan(); tampil();
+});
+
+document.getElementById('isi').addEventListener('click', e => {
+  const {ubah, hapus} = e.target.dataset;
+  if (ubah !== undefined) {
+    edit = +ubah;
+    const r = L().baris[edit];
+    ['tanggal','barang','jenis',...POT].forEach(k => el[k].value = r[k]);
+    el.persen.value = r.persen || 5;
+    el.harga.value = r.harga || '';
+    document.getElementById('simpan').textContent = 'Simpan perubahan';
+    pratinjau(); f.scrollIntoView();
+  }
+  if (hapus !== undefined && confirm('Hapus baris nomor ' + (+hapus + 1) + '?')) {
+    L().baris.splice(+hapus, 1); simpan(); kosongkan(); tampil();
+  }
+});
+
+judul.addEventListener('change', () => { L().judul = judul.value; simpan(); tampil(); });
+document.getElementById('batal').onclick = kosongkan;
+document.getElementById('cetak').onclick = () => print();
+document.getElementById('unduh').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json'}));
+  a.download = 'cadangan-potongan-siplah.json';
+  a.click();
+};
+const file = document.getElementById('file');
+document.getElementById('pulih').onclick = () => file.click();
+file.onchange = async () => {
+  try {
+    const d = naik(JSON.parse(await file.files[0].text()));
+    if (!d) throw 0;
+    if (confirm('Ganti semua data sekarang dengan isi cadangan?')) { data = d; rusak = false; simpan(); kosongkan(); tampil(); }
+  } catch(e) { alert('File cadangan tidak cocok.'); }
+  file.value = '';
+};
+
+const pilih = i => { data.aktif = i; simpan(); kosongkan(); tampil(); };
+document.getElementById('lap').onchange = e => pilih(+e.target.value);
+document.getElementById('baru').onclick = () => {
+  const n = prompt('Judul laporan baru:', 'BELANJA SIPLAH SDN KALISARI TAHUN ANGGARAN 2026 TAHAP 2');
+  if (n && n.trim()) { data.lap.push(laporan(n.trim())); pilih(data.lap.length - 1); }
+};
+document.getElementById('awal').onchange = e => { L().awal = angka(e.target.value); simpan(); tampil(); };
+const daftar = document.getElementById('daftar');
+daftar.addEventListener('submit', e => {
+  e.preventDefault();
+  const {k} = e.target.dataset, {ket, n} = e.target.elements;
+  if (!ket.value.trim() || !angka(n.value)) return alert('Isi keterangan dan jumlah.');
+  L()[k].push({ket: ket.value.trim(), n: angka(n.value)});
+  simpan(); tampil();
+});
+daftar.addEventListener('click', e => {
+  const {k, i} = e.target.dataset;
+  if (i !== undefined && confirm('Hapus ' + L()[k][i].ket + '?')) { L()[k].splice(+i, 1); simpan(); tampil(); }
+});
+
+tampil(); pratinjau();
+
+// shortcut: kunci layar saja, data di perangkat tidak dienkripsi; pakai login server bila data dipindah online
+const KP = K + 'Pin';
+const acak = p => String([...'siplah' + p].reduce((h,c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261));
+const $ = id => document.getElementById(id);
+let pinSimpan = null;
+try { pinSimpan = localStorage.getItem(KP); } catch(e) {}
+function layarKunci(){
+  document.body.classList.add('terkunci');
+  $('kunci').reset(); $('galat').textContent = '';
+  $('labelPin').textContent = pinSimpan ? 'PIN' : 'Buat PIN (4-6 angka)';
+  $('ulangBaris').hidden = $('lupa').hidden = false;
+  $('ulangBaris').style.display = pinSimpan ? 'none' : '';
+  $('lupa').hidden = !pinSimpan;
+  $('pin').focus();
+}
+$('kunci').addEventListener('submit', e => {
+  e.preventDefault();
+  const p = $('pin').value;
+  if (!pinSimpan) {
+    if (!/^\d{4,6}$/.test(p)) return $('galat').textContent = 'PIN harus 4 sampai 6 angka.';
+    if (p !== $('pin2').value) return $('galat').textContent = 'PIN tidak sama.';
+    pinSimpan = acak(p);
+    try { localStorage.setItem(KP, pinSimpan); } catch(e) { alert('PIN tidak bisa disimpan di browser ini.'); }
+  } else if (acak(p) !== pinSimpan) {
+    $('pin').value = '';
+    return $('galat').textContent = 'PIN salah.';
+  }
+  document.body.classList.remove('terkunci');
+});
+$('kunciLagi').onclick = () => { kosongkan(); layarKunci(); };
+$('lupa').onclick = () => {
+  if (prompt('Lupa PIN akan MENGHAPUS semua data di perangkat ini. Pastikan punya file cadangan. Ketik HAPUS untuk lanjut.') !== 'HAPUS') return;
+  if (!sb) return alert('Sambungkan internet dulu, lalu coba lagi.');
+  // keluar akun dulu: reset PIN tidak boleh membuka data server
+  sb.auth.signOut({scope:'local'}).then(({error}) => {
+    if (error) return alert('Gagal keluar akun. Cek internet, lalu coba lagi.');
+    [KP, K, KOTOR, VERSI].forEach(x => localStorage.removeItem(x)); location.reload();
+  });
+};
+layarKunci();
+
+// sinkron: satu baris per akun; kolom versi mencegah perangkat lama menimpa data yang lebih baru
+const KOTOR = K + 'BelumTerkirim', VERSI = K + 'Versi';
+let sb = null, uid = null, awan = null, versi = null, sibuk = false;
+const status = t => $('statusAwan').textContent = t;
+const ambil = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+const taruh = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e) {} };
+
+async function kirim(){
+  const isi = JSON.stringify(data.lap);
+  if (isi === awan) return;
+  taruh(KOTOR, '1');
+  if (!uid || awan === null) return status('Belum terkirim ke server.');
+  if (sibuk) return;
+  sibuk = true; status('Mengirim...');
+  const t = sb.from('potongan_siplah');
+  const {data: hasil, error} = await (versi === null
+    ? t.insert({isi}).select('versi')
+    : t.update({isi, versi: versi + 1, diubah: new Date().toISOString()}).eq('user_id', uid).eq('versi', versi).select('versi'));
+  sibuk = false;
+  if (error && error.code !== '23505') return status('Belum terkirim: ' + error.message);
+  if (error || !hasil.length) return tarik();  // perangkat lain lebih dulu menyimpan
+  versi = hasil[0].versi; awan = isi; taruh(VERSI, uid + ':' + versi);
+  if (JSON.stringify(data.lap) !== isi) return kirim();
+  taruh(KOTOR, null); status('Tersinkron.');
+}
+
+async function tarik(){
+  if (!uid || sibuk) return;
+  sibuk = true;
+  const {data: baris, error} = await sb.from('potongan_siplah').select('isi,versi').maybeSingle();
+  sibuk = false;
+  if (error) return status('Offline: data di perangkat, belum tersinkron.');
+  if (!baris) { versi = null; awan = ''; return kirim(); }
+  let lap;
+  try { lap = JSON.parse(baris.isi); } catch(e) {}
+  if (!naik({aktif:0, lap})) return status('Data server tidak terbaca. Data perangkat tidak diubah.');
+  const lama = ambil(VERSI), tetap = lama === uid + ':' + baris.versi;
+  versi = baris.versi; awan = baris.isi;
+  const beda = JSON.stringify(data.lap) !== awan;
+  if (beda && tetap) return kirim();  // server belum berubah: perubahan di sini yang terbaru
+  if (beda) {
+    if ((ambil(KOTOR) || (!lama && ambil(K))) && !confirm('Data di server berbeda dengan perangkat ini.\nOK = pakai data SERVER.\nBatal = kirim data PERANGKAT INI ke server.')) { awan = ''; return kirim(); }
+    taruh(K + 'Sebelum', JSON.stringify(data));
+    data = {aktif: lap[data.aktif] ? data.aktif : 0, lap};
+    rusak = false; kosongkan(); simpan(); tampil();
+  }
+  taruh(VERSI, uid + ':' + versi); taruh(KOTOR, null); status('Tersinkron.');
+}
+
+if (!window.supabase) status('Offline: data disimpan di perangkat, belum tersinkron.');
+else {
+  sb = supabase.createClient(SUPA_URL, SUPA_KEY);
+  sb.auth.onAuthStateChange((ev, sesi) => {
+    const id = sesi ? sesi.user.id : null;
+    $('akun').hidden = !!id; $('keluar').hidden = !id;
+    if (!id) { uid = awan = versi = null; return status('Belum masuk akun: data hanya di perangkat ini.'); }
+    if (id === uid) return;
+    uid = id; awan = versi = null; status('Menyambung...');
+    setTimeout(tarik);  // jangan panggil Supabase langsung di dalam callback auth
+  });
+  $('akun').addEventListener('submit', async e => {
+    e.preventDefault();
+    const {error} = await sb.auth.signInWithPassword({email: $('email').value.trim(), password: $('sandi').value});
+    if (error) alert('Gagal masuk: ' + error.message); else $('akun').reset();
+  });
+  $('keluar').onclick = () => sb.auth.signOut({scope:'local'});
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tarik(); });
+  addEventListener('online', tarik);
+}
+</script>
+</body>
+</html>
