@@ -126,7 +126,7 @@ dialog form{display:grid;gap:12px}
   #transaksi td.aksi:empty{display:none}
   #transaksi tfoot tr{background:var(--lembut)}
 }
-body.terkunci>:not(#kunci,#tanya,.sketsa){display:none!important}
+body.terkunci>:not(#kunci,#tanya,#muat,.sketsa){display:none!important}
 body.terkunci{min-height:100vh;min-height:100dvh;display:grid;align-content:safe center;justify-content:center;grid-template-columns:min(400px,100%);padding:16px 20px;background-image:linear-gradient(rgb(46 111 255/.07) 1px,transparent 1px),linear-gradient(90deg,rgb(46 111 255/.07) 1px,transparent 1px);background-size:28px 28px}
 #kunci{display:none}
 body.terkunci>#kunci{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;margin:0;padding:24px;border:2px solid var(--teks);border-radius:20px;box-shadow:6px 6px 0 var(--aksen)}
@@ -293,9 +293,27 @@ button.tema{width:44px;height:44px;padding:0;display:grid;place-items:center}
   .duagrafik{grid-template-columns:1fr 1fr;gap:8px}
   .batang{min-height:18px;font-size:11px}
 }
+/* sentuhan: tanpa kotak sorot bawaan HP, umpan balik mengikuti sudut tumpul tombol */
+*{-webkit-tap-highlight-color:transparent}
+.ganti *{transition:none!important}
+#keypad button{-webkit-user-select:none;user-select:none}
+@media(hover:none){#keypad button:hover{background:var(--kartu)}}
+#keypad button:active{background:var(--pilih)}
+#mataPin[aria-pressed=true]:hover{background:var(--pilih)}
+/* layar muat: warna sama dengan splash di manifest supaya menyambung */
+#muat{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#0b1630;animation:muat-hilang .3s ease 1.1s forwards}
+#muat div{position:relative;display:grid;place-items:center;width:184px;height:184px}
+#muat div::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 15%,#6f9bff);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 0);animation:muat-putar .9s linear infinite}
+#muat i{width:128px;height:128px;background:var(--logo) center/contain no-repeat;animation:muat-denyut .9s ease-in-out infinite alternate}
+@keyframes muat-putar{to{transform:rotate(1turn)}}
+@keyframes muat-denyut{from{transform:scale(.92)}to{transform:scale(1.04)}}
+@keyframes muat-hilang{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#muat div::before,#muat i{animation:none}#muat{animation-delay:.4s}}
+@media print{#muat{display:none}}
 </style>
 </head>
 <body class="terkunci">
+<div id="muat" aria-hidden="true"><div><i></i></div></div>
 <form id="kunci" class="kartu" autocomplete="off">
   <button type="button" class="teks tema" aria-label="Mode gelap" aria-pressed="false"><svg class="bulan" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="matahari" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></button>
   <div class="logo" role="img" aria-label="Logo SIPLahTrack"></div>
@@ -883,7 +901,9 @@ function layarKunci(){
   $('lupa').hidden = !pinSimpan;
   $('pin').focus({preventScroll:true});
   // sketsa pensil singkat (sekitar 1 detik) untuk kartu PIN
-  document.fonts.ready.then(() => {
+  const muat = $('muat'), pudar = muat ? muat.getAnimations().filter(a => a.animationName === 'muat-hilang') : [];
+  Promise.allSettled([document.fonts.ready, ...pudar.map(a => a.finished)]).then(() => {
+    muat?.remove();
     if (diam() || !document.body.classList.contains('terkunci')) return;
     sketsa($('kunci'), 0); gerak.forEach(a => a.playbackRate = 2.5);
   });
@@ -976,7 +996,7 @@ layarKunci();
 // tampilan saja: angka utama memudar masuk saat nilainya berubah
 ['keluarTotal','akhir'].forEach(id => new MutationObserver(() => { if (!diam()) $(id).animate([{opacity:.3},{opacity:1}], 200); }).observe($(id), {childList:true}));
 
-// mode gelap: layar disapu dari kiri ke kanan bila browser mendukung
+// mode gelap: warna baru menyebar melingkar dari tombol bila browser mendukung
 function pasangTema(t){
   document.documentElement.dataset.tema = t;
   document.querySelector('meta[name=theme-color]').content = t === 'gelap' ? '#0f1116' : '#fafaf8';
@@ -989,8 +1009,14 @@ document.querySelectorAll('.tema').forEach(b => b.onclick = () => {
   if (document.body.classList.contains('terkunci')) $('pin').focus({preventScroll:true});  // keyboard fisik tetap mengisi PIN
   if (!document.startViewTransition || diam()) return pasangTema(t);
   henti();
-  document.startViewTransition(() => pasangTema(t)).ready.then(() => document.documentElement.animate(
-    {clipPath:['inset(0 100% 0 0)', 'inset(0)']}, {duration:500, easing:'ease-in-out', pseudoElement:'::view-transition-new(root)'}));
+  const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const jari = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));  // sampai sudut terjauh
+  // transisi warna tombol/isian dimatikan dulu, supaya tidak ada kotak putih tertinggal saat menyebar
+  document.documentElement.classList.add('ganti');
+  const vt = document.startViewTransition(() => pasangTema(t));
+  vt.ready.then(() => document.documentElement.animate(
+    {clipPath:[`circle(0 at ${x}px ${y}px)`, `circle(${jari}px at ${x}px ${y}px)`]}, {duration:550, easing:'ease-in-out', pseudoElement:'::view-transition-new(root)'}));
+  vt.finished.finally(() => document.documentElement.classList.remove('ganti'));
 });
 
 // sinkron: satu baris per akun; kolom versi mencegah perangkat lama menimpa data yang lebih baru
