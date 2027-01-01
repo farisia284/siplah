@@ -91,7 +91,7 @@ dialog form{display:grid;gap:12px}
 .kaki-dialog .kiri{margin-right:auto}
 .bawah{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:16px;border-top:1px solid var(--garis)}
 #cetakSumber{display:none}
-@media(max-width:600px){body{padding:0 12px 32px}form#f{grid-template-columns:1fr 1fr}form#f>label:nth-of-type(-n+5){grid-column:1/-1}.angka3{grid-template-columns:1fr;gap:8px}#judul{font-size:15px;text-overflow:ellipsis}.tombol .utama{flex:1;min-width:0}}
+@media(max-width:600px){.bar select{flex-basis:100%}body{padding:0 12px 32px}form#f{grid-template-columns:1fr 1fr}form#f>label:nth-of-type(-n+5){grid-column:1/-1}.angka3{grid-template-columns:1fr;gap:8px}#judul{font-size:15px;text-overflow:ellipsis}.tombol .utama{flex:1;min-width:0}}
 body.terkunci>:not(#kunci){display:none!important}
 #kunci{display:none;max-width:320px;margin:10vh auto}
 body.terkunci>#kunci{display:grid;gap:12px}
@@ -143,6 +143,7 @@ body.terkunci>#kunci{display:grid;gap:12px}
 <div class="bar">
   <select id="lap" aria-label="Pilih laporan"></select>
   <button type="button" id="baru">Laporan baru</button>
+  <button type="button" class="teks bahaya" id="hapusLap">Hapus laporan</button>
 </div>
 <input id="judul" aria-label="Judul laporan">
 <nav id="sumber" aria-label="Sumber dana"></nav>
@@ -341,6 +342,7 @@ function tampil(){
   judul.value = L().judul;
   document.getElementById('lap').innerHTML = data.lap.map((x,i) => `<option value="${i}">${esc(x.judul)}</option>`).join('');
   document.getElementById('lap').value = data.aktif;
+  document.getElementById('hapusLap').hidden = data.lap.length < 2;  // minimal satu laporan
   document.getElementById('sumber').innerHTML = L().sumber.map((x,i) => `<button type="button" data-s="${i}" aria-pressed="${x === D}"><span>${esc(x.nama)}</span><b>${rp(ringkasan(x).sisa)}</b></button>`).join('') +
     '<button type="button" class="tambah" data-s="baru">+ Sumber dana</button>';
   document.getElementById('namaSumber').textContent = D.nama;
@@ -435,6 +437,12 @@ document.getElementById('lap').onchange = e => pilih(+e.target.value);
 document.getElementById('baru').onclick = () => {
   const n = prompt('Judul laporan baru:', 'BELANJA SIPLAH SDN KALISARI TAHUN ANGGARAN 2026 TAHAP 2');
   if (n && n.trim()) { data.lap.push(laporan(n.trim(), L().sumber.map(x => dana(x.nama)))); pilih(data.lap.length - 1); }
+};
+document.getElementById('hapusLap').onclick = () => {
+  const n = L().sumber.reduce((a,x) => a + x.baris.length, 0);
+  if (!confirm('Hapus laporan "' + L().judul + '"?\n' + L().sumber.length + ' sumber dana, ' + n + ' transaksi SIPLah, beserta belanja lainnya ikut terhapus dan tidak bisa dikembalikan.')) return;
+  data.lap.splice(data.aktif, 1);
+  pilih(Math.max(0, data.aktif - 1));
 };
 document.getElementById('awal').onchange = e => { S().awal = angka(e.target.value); simpan(); tampil(); };
 const daftar = document.getElementById('daftar');
