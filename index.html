@@ -22,13 +22,12 @@ button.bahaya{color:var(--bahaya)}
 :focus-visible{outline:2px solid var(--aksen);outline-offset:2px}
 .atas{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--garis);margin-bottom:16px}
 #statusAwan{font-size:13px;color:var(--teks2);margin:0 0 0 auto}
-.kartu,form#f{background:var(--kartu);border:1px solid var(--garis);border-radius:12px;padding:16px;margin-bottom:16px}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:12px;padding:16px;margin-bottom:16px}
 label{font-size:13px;color:var(--teks2);display:grid;gap:4px;align-content:start}
 label input,label select{font-size:15px;color:var(--teks);width:100%}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 .bar select{flex:1;text-overflow:ellipsis}
-#judul{width:100%;font-size:18px;font-weight:600;margin-bottom:12px;border-color:transparent;background:none;padding-left:0}
-#judul:hover,#judul:focus{border-color:var(--tepi);padding-left:12px;background:var(--kartu)}
+#judulCetak,#cetakSumber{display:none}
 #sumber{display:flex;gap:8px;overflow-x:auto;padding:4px 2px;margin-bottom:12px}
 #sumber button{flex:none;display:grid;text-align:left;min-width:168px;padding:8px 14px;border-color:var(--garis)}
 #sumber span{font-size:13px;color:var(--teks2)}
@@ -38,13 +37,15 @@ label input,label select{font-size:15px;color:var(--teks);width:100%}
 .angka3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .angka3 b{display:block;color:var(--teks);font-size:22px;font-weight:600;line-height:44px}
 #awal{font-size:22px;font-weight:600}
+.angka3 b.belum{color:var(--teks2);font-size:15px}
 #akhir{color:var(--aksen)}
 .minus,#akhir.minus{color:var(--bahaya)}
 dl{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--garis);font-size:13px}
 dl div{display:flex;gap:8px}
 dt{color:var(--teks2)}
 dd{margin:0;font-weight:600}
-form#f{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+#dlgForm{width:min(760px,calc(100vw - 16px))}
+form#f{border:0;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
 form#f>.lebar{grid-column:span 2}
 form#f h2,form#f h3,.hasil,.tombol,details{grid-column:1/-1}
 h3{font-size:13px;font-weight:600;color:var(--teks2);margin:4px 0 0;padding-top:12px;border-top:1px solid var(--garis)}
@@ -64,6 +65,15 @@ td small{display:block;color:var(--teks2);white-space:normal}
 tfoot td{font-weight:600;border-top:1px solid var(--tepi);border-bottom:0}
 td.aksi{padding:0 4px}
 .kosong{text-align:center;color:var(--teks2);white-space:normal;height:72px}
+.duagrafik{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));align-items:start}
+.grup{margin-top:16px}
+.grup h3{border:0;padding:0;margin:0 0 4px;color:var(--teks)}
+.batang{display:grid;grid-template-columns:112px 1fr 104px;gap:8px;align-items:center;min-height:28px;font-size:13px}
+.batang span{color:var(--teks2)}
+.batang b{text-align:right;font-weight:600}
+.batang i{display:block;height:12px;border-radius:0 4px 4px 0;background:#1f6fb2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.batang .kel i{background:#c2621a}
+.catatan{font-size:13px;color:var(--teks2);margin:4px 0 0}
 .tiga{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
 .tiga .kartu form{display:grid;grid-template-columns:1fr 112px auto;gap:8px;margin-top:12px}
 .tiga .kartu form input{width:100%}
@@ -87,12 +97,25 @@ dialog form{display:grid;gap:12px}
 .hari button{padding:0;border-color:transparent;font-weight:400}
 .hari .kini{border-color:var(--tepi)}
 .hari [aria-pressed=true]{background:var(--aksen);color:#fff}
-.kaki-dialog{display:flex;gap:8px;justify-content:flex-end}
+#pesan{margin:0;white-space:pre-line}
+.kaki-dialog{flex-wrap:wrap;display:flex;gap:8px;justify-content:flex-end}
 .kaki-dialog .kiri{margin-right:auto}
 .bawah{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:16px;border-top:1px solid var(--garis)}
-#cetakSumber{display:none}
-@media(max-width:600px){.bar select{flex-basis:100%}body{padding:0 12px 32px}form#f{grid-template-columns:1fr 1fr}form#f>label:nth-of-type(-n+5){grid-column:1/-1}.angka3{grid-template-columns:1fr;gap:8px}#judul{font-size:15px;text-overflow:ellipsis}.tombol .utama{flex:1;min-width:0}}
-body.terkunci>:not(#kunci){display:none!important}
+@media(max-width:600px){.bar select{flex-basis:100%}body{padding:0 12px 32px}form#f{grid-template-columns:1fr 1fr}form#f>label:nth-of-type(-n+5){grid-column:1/-1}.angka3{grid-template-columns:1fr;gap:8px}.tombol .utama{flex:1;min-width:0}}
+@media screen and (max-width:600px){
+  #transaksi thead{display:none}
+  #transaksi table,#transaksi tbody,#transaksi tfoot{display:block}
+  #transaksi tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 8px;border:1px solid var(--garis);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+  #transaksi td{display:block;height:auto;padding:0;border:0;text-align:left}
+  #transaksi td[data-l]::before{content:attr(data-l);display:block;color:var(--teks2);font-weight:400;font-size:12px}
+  #transaksi td.no{grid-column:1/-1;font-weight:600}
+  #transaksi td.no::before{content:'Nomor '}
+  #transaksi td.no+td,#transaksi tfoot td.kiri,#transaksi td.kosong{grid-column:1/-1;font-weight:600}
+  #transaksi td.aksi{grid-column:1/-1;display:flex;justify-content:flex-end}
+  #transaksi td.aksi:empty{display:none}
+  #transaksi tfoot tr{background:var(--lembut)}
+}
+body.terkunci>:not(#kunci,#tanya){display:none!important}
 #kunci{display:none;max-width:320px;margin:10vh auto}
 body.terkunci>#kunci{display:grid;gap:12px}
 #kunci input{font-size:24px;text-align:center;letter-spacing:8px}
@@ -101,7 +124,7 @@ body.terkunci>#kunci{display:grid;gap:12px}
   @page{size:A4 landscape;margin:12mm}
   body{background:#fff;padding:0;max-width:none;line-height:1.3}
   .atas,.bar,#sumber,#akun,form,.aksi,.bawah,button,dialog{display:none!important}
-  #judul{border:0;padding:0;margin:0;min-height:0;font-size:14px}
+  #judulCetak{display:block;margin:0;font-size:14px}
   #cetakSumber{display:block;margin:0 0 6px;font-size:11px}
   .wrap{overflow:visible}
   .kartu{border-color:#999;border-radius:0;padding:8px;margin-bottom:8px}
@@ -114,7 +137,9 @@ body.terkunci>#kunci{display:grid;gap:12px}
   #awal{border:0;padding:0}
   dl{margin-top:4px;padding-top:4px;font-size:11px}
   .tiga{grid-template-columns:repeat(3,1fr);gap:8px}
-  .tiga .kartu{break-inside:avoid}
+  .tiga .kartu,.duagrafik .kartu{break-inside:avoid}
+  .duagrafik{grid-template-columns:1fr 1fr;gap:8px}
+  .batang{min-height:18px;font-size:11px}
 }
 </style>
 </head>
@@ -142,15 +167,16 @@ body.terkunci>#kunci{display:grid;gap:12px}
 </form>
 <div class="bar">
   <select id="lap" aria-label="Pilih laporan"></select>
+  <button type="button" class="teks" id="ubahNama">Ubah nama</button>
   <button type="button" id="baru">Laporan baru</button>
   <button type="button" class="teks bahaya" id="hapusLap">Hapus laporan</button>
 </div>
-<input id="judul" aria-label="Judul laporan">
+<h2 id="judulCetak"></h2>
 <nav id="sumber" aria-label="Sumber dana"></nav>
 <p id="cetakSumber"></p>
 
 <section class="kartu">
-  <div class="kepala"><h2 id="namaSumber"></h2><button type="button" class="teks" id="aturSumber">Ubah sumber dana</button></div>
+  <div class="kepala"><h2 id="namaSumber"></h2><div><button type="button" class="teks" id="aturSumber">Ubah sumber dana</button> <button type="button" class="utama" id="tambahTrx">+ Tambah transaksi</button></div></div>
   <div class="angka3">
     <label>Uang SD awal (Rp)<input id="awal" class="uang" inputmode="numeric" placeholder="0"></label>
     <label>Total keluar<b id="keluarTotal"></b></label>
@@ -159,6 +185,31 @@ body.terkunci>#kunci{display:grid;gap:12px}
   <dl id="ringkas"></dl>
 </section>
 
+
+
+<section class="kartu" id="transaksi">
+  <div class="kepala"><h2>Transaksi SIPLah</h2><button type="button" id="cetak">Cetak / PDF</button></div>
+  <div class="wrap" tabindex="0" role="region" aria-label="Tabel transaksi, angka dalam rupiah"><table>
+    <thead><tr><th>No</th><th class="kiri">Tanggal, barang</th><th>Harga</th><th>PPN</th><th>PPh 22</th><th>Penanganan</th><th>Jasa admin</th><th>Total potongan</th><th>Pengembalian</th><th class="aksi">Aksi</th></tr></thead>
+    <tbody id="isi"></tbody>
+    <tfoot id="kaki"></tfoot>
+  </table></div>
+</section>
+
+<div class="duagrafik">
+  <section class="kartu"><h2>Dana masuk dan keluar per sumber dana</h2><div id="grafikDana"></div></section>
+  <section class="kartu"><h2 id="judulKeluar"></h2><div id="grafikKeluar"></div></section>
+</div>
+
+<div class="tiga" id="daftar"></div>
+
+<div class="bawah">
+  <button type="button" id="unduh">Unduh cadangan</button>
+  <button type="button" id="pulih">Pulihkan cadangan</button>
+  <input type="file" id="file" accept=".json" hidden>
+</div>
+
+<dialog id="dlgForm" aria-labelledby="judulForm">
 <form id="f">
   <h2 id="judulForm"></h2>
   <label>Tanggal<input name="tanggal" id="tanggal" readonly placeholder="Pilih tanggal" aria-haspopup="dialog"></label>
@@ -172,26 +223,10 @@ body.terkunci>#kunci{display:grid;gap:12px}
   <label>Biaya penanganan<input name="tangan" class="uang" inputmode="numeric"></label>
   <label>Jasa admin (Rp)<input name="admin" class="uang" inputmode="numeric"></label>
   <div class="hasil" id="hasil" aria-live="polite"></div>
-  <div class="tombol"><button id="simpan" class="utama">Simpan</button><button type="button" id="batal">Kosongkan</button></div>
+  <div class="tombol"><button id="simpan" class="utama">Simpan</button><button type="button" id="batal">Batal</button></div>
   <details><summary>Rumus hitungan</summary>Harga sudah termasuk PPN. PPN = harga × 11/111. PPh 22 = 0,5% × (harga × 100/111). Jasa admin = persen × harga.</details>
 </form>
-
-<section class="kartu">
-  <div class="kepala"><h2>Transaksi SIPLah</h2><button type="button" id="cetak">Cetak / PDF</button></div>
-  <div class="wrap" tabindex="0" role="region" aria-label="Tabel transaksi, angka dalam rupiah"><table>
-    <thead><tr><th>No</th><th class="kiri">Tanggal, barang</th><th>Harga</th><th>PPN</th><th>PPh 22</th><th>Penanganan</th><th>Jasa admin</th><th>Total potongan</th><th>Pengembalian</th><th class="aksi">Aksi</th></tr></thead>
-    <tbody id="isi"></tbody>
-    <tfoot id="kaki"></tfoot>
-  </table></div>
-</section>
-
-<div class="tiga" id="daftar"></div>
-
-<div class="bawah">
-  <button type="button" id="unduh">Unduh cadangan</button>
-  <button type="button" id="pulih">Pulihkan cadangan</button>
-  <input type="file" id="file" accept=".json" hidden>
-</div>
+</dialog>
 
 <dialog id="kal" aria-label="Pilih tanggal">
   <form method="dialog">
@@ -203,6 +238,14 @@ body.terkunci>#kunci{display:grid;gap:12px}
     </div>
     <div class="hari" id="hari"></div>
     <div class="kaki-dialog"><button type="button" class="teks kiri" id="hariIni">Hari ini</button><button type="button" class="teks" id="hapusTgl">Kosongkan</button><button>Tutup</button></div>
+  </form>
+</dialog>
+
+<dialog id="tanya" aria-labelledby="pesan">
+  <form method="dialog">
+    <p id="pesan"></p>
+    <input id="isian" aria-labelledby="pesan" autocomplete="off">
+    <div class="kaki-dialog"><button value="tidak" id="tidak"></button><button value="ya" id="ya"></button></div>
   </form>
 </dialog>
 
@@ -222,6 +265,7 @@ const SUPA_URL = 'https://uksmsaepdfvqsswhmpcs.supabase.co';
 const SUPA_KEY = 'sb_publishable_M9wqJ8F-J5VnrRL4mNQrHA_c-7TL6Gu';
 const K = 'potonganSiplah';
 const POT = ['ppn','pph','tangan','admin'];
+const LABEL = {ppn:'PPN', pph:'PPh 22', tangan:'Penanganan', admin:'Jasa admin'};
 const angka = v => Number(String(v).replace(/\D/g,'')) || 0;
 const rp = n => (n < 0 ? '-' : '') + 'Rp' + Math.abs(n).toLocaleString('id-ID');
 const num = n => n.toLocaleString('id-ID');
@@ -300,6 +344,27 @@ function naik(d){
 }
 console.assert(ringkasan(naik({aktif:0, lap:[{judul:'x', baris:[], perangko:[{ket:'a',n:5}], atk:[], pajak:[], awal:20}]}).lap[0].sumber[0]).sisa === 15, 'pindah data lama salah');
 
+// pengganti alert/confirm/prompt; antre supaya tidak saling menimpa
+let antre = Promise.resolve();
+function tanya(pesan, {ok='Ya', batal='Batal', bahaya=false, isian=null, wajib=false} = {}){
+  return antre = antre.then(() => new Promise(selesai => {
+    const d = document.getElementById('tanya'), i = document.getElementById('isian');
+    const ya = document.getElementById('ya'), tidak = document.getElementById('tidak');
+    document.getElementById('pesan').textContent = pesan;
+    i.hidden = isian === null; i.value = isian || '';
+    ya.textContent = ok; ya.className = bahaya ? 'bahaya' : 'utama';
+    tidak.hidden = batal === null; tidak.textContent = batal || '';
+    d.oncancel = e => { if (wajib) e.preventDefault(); };
+    d.returnValue = '';
+    d.onclose = () => selesai(d.returnValue === 'ya' ? (isian === null ? true : i.value) : d.returnValue === 'tidak' ? false : null);
+    d.showModal();
+    (isian === null ? (bahaya ? tidak : ya) : i).focus();
+  }));
+}
+const beri = pesan => tanya(pesan, {ok:'Mengerti', batal:null});
+// Enter di kolom isian = tombol utama, bukan Batal
+document.getElementById('isian').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('ya').click(); } });
+
 let data = {aktif:1, s:0, lap:[T2026, T2025]};
 let rusak = false;
 try {
@@ -309,18 +374,17 @@ try {
     const d = naik(JSON.parse(s)); if (d) data = d; else rusak = true;
   }
 } catch(e) { rusak = true; }
-if (rusak) alert('Data tersimpan tidak terbaca. Pulihkan dari file cadangan.');
+if (rusak) setTimeout(() => beri('Data tersimpan tidak terbaca. Pulihkan dari file cadangan.'));
 const L = () => data.lap[data.aktif];
 const S = () => L().sumber[data.s] || L().sumber[data.s = 0];
 
 const f = document.getElementById('f'), el = f.elements;
-const judul = document.getElementById('judul');
 let edit = -1;
 
-function simpan(){
-  if (rusak) { if (!confirm('Data lama tidak terbaca dan akan ditimpa. Lanjutkan?')) return; rusak = false; }
+async function simpan(){
+  if (rusak) { if (!await tanya('Data lama tidak terbaca dan akan ditimpa. Lanjutkan?', {ok:'Timpa', bahaya:true})) return; rusak = false; }
   try { localStorage.setItem(K, JSON.stringify(data)); }
-  catch(e) { alert('Gagal menyimpan di perangkat ini. Segera tekan "Unduh cadangan".'); }
+  catch(e) { beri('Gagal menyimpan di perangkat ini. Segera tekan "Unduh cadangan".'); }
   kirim();
 }
 
@@ -339,11 +403,11 @@ function pratinjau(){
 
 function tampil(){
   const D = S();
-  judul.value = L().judul;
+  document.getElementById('judulCetak').textContent = L().judul;
   document.getElementById('lap').innerHTML = data.lap.map((x,i) => `<option value="${i}">${esc(x.judul)}</option>`).join('');
   document.getElementById('lap').value = data.aktif;
   document.getElementById('hapusLap').hidden = data.lap.length < 2;  // minimal satu laporan
-  document.getElementById('sumber').innerHTML = L().sumber.map((x,i) => `<button type="button" data-s="${i}" aria-pressed="${x === D}"><span>${esc(x.nama)}</span><b>${rp(ringkasan(x).sisa)}</b></button>`).join('') +
+  document.getElementById('sumber').innerHTML = L().sumber.map((x,i) => `<button type="button" data-s="${i}" aria-pressed="${x === D}"><span>${esc(x.nama)}</span><b>${x.awal ? rp(ringkasan(x).sisa) : 'Isi uang SD awal'}</b></button>`).join('') +
     '<button type="button" class="tambah" data-s="baru">+ Sumber dana</button>';
   document.getElementById('namaSumber').textContent = D.nama;
   document.getElementById('cetakSumber').textContent = 'Sumber dana: ' + D.nama;
@@ -353,24 +417,42 @@ function tampil(){
     <div class="wrap"><table><tbody>${D[k].map((x,i) => `<tr><td class="kiri">${esc(x.ket)}</td><td>${rp(x.n)}</td><td class="aksi"><button type="button" class="teks" data-k="${k}" data-i="${i}" aria-label="Hapus ${esc(x.ket)}">Hapus</button></td></tr>`).join('')}</tbody>
     <tfoot><tr><td class="kiri">Total</td><td>${rp(jumlah(D[k]))}</td><td class="aksi"></td></tr></tfoot></table></div>
     <form data-k="${k}"><input name="ket" aria-label="Keterangan ${nama}" placeholder="Keterangan" required><input name="n" class="uang" aria-label="Jumlah ${nama}" placeholder="Rp" inputmode="numeric" required><button>Tambah</button></form></section>`).join('');
+  grafik();
   const R = ringkasan(D);
   document.getElementById('keluarTotal').textContent = rp(R.keluar);
   const akhir = document.getElementById('akhir');
-  akhir.textContent = rp(R.sisa); akhir.className = R.sisa < 0 ? 'minus' : '';
+  akhir.textContent = D.awal ? rp(R.sisa) : 'Isi uang SD awal'; akhir.className = !D.awal ? 'belum' : R.sisa < 0 ? 'minus' : '';
   document.getElementById('ringkas').innerHTML = [['Potongan SIPLah',R.potong], ...Object.entries(DAFTAR).map(([k,n]) => [n, jumlah(D[k])])]
     .map(([n,v]) => `<div><dt>${n}</dt><dd>${rp(v)}</dd></div>`).join('');
   document.getElementById('isi').innerHTML = D.baris.map((r,i) => `<tr>
-    <td>${i+1}</td><td class="kiri">${esc(tgl(r.tanggal))}<small>${esc(r.barang)}</small></td><td>${r.harga ? num(r.harga) : '-'}</td>
-    ${POT.map(k => `<td>${num(r[k])}</td>`).join('')}
-    <td><b>${num(total(r))}</b></td><td>${r.harga ? num(r.harga - total(r)) : '-'}</td>
+    <td class="no">${i+1}</td><td class="kiri">${esc(tgl(r.tanggal))}<small>${esc(r.barang)}</small></td><td data-l="Harga">${r.harga ? num(r.harga) : '-'}</td>
+    ${POT.map(k => `<td data-l="${LABEL[k]}">${num(r[k])}</td>`).join('')}
+    <td data-l="Total potongan"><b>${num(total(r))}</b></td><td data-l="Pengembalian">${r.harga ? num(r.harga - total(r)) : '-'}</td>
     <td class="aksi"><button type="button" class="teks" data-ubah="${i}">Ubah</button><button type="button" class="teks bahaya" data-hapus="${i}">Hapus</button></td></tr>`).join('') ||
-    '<tr><td colspan="10" class="kosong">Belum ada transaksi di sumber dana ini. Isi formulir di atas, lalu tekan Simpan.</td></tr>';
+    '<tr><td colspan="10" class="kosong">Belum ada transaksi di sumber dana ini. Tekan "+ Tambah transaksi".</td></tr>';
   const jml = k => D.baris.reduce((a,r) => a + r[k], 0);
   const berharga = D.baris.filter(r => r.harga);
   const semua = D.baris.reduce((a,r) => a + total(r), 0);
-  document.getElementById('kaki').innerHTML = `<tr><td colspan="2" class="kiri">Total (Rp)</td><td>${berharga.length ? num(jml('harga')) : '-'}</td>
-    ${POT.map(k => `<td>${num(jml(k))}</td>`).join('')}<td>${num(semua)}</td>
-    <td>${berharga.length ? num(berharga.reduce((a,r) => a + r.harga - total(r), 0)) : '-'}</td><td class="aksi"></td></tr>`;
+  document.getElementById('kaki').innerHTML = `<tr><td colspan="2" class="kiri">Total (Rp)</td><td data-l="Harga">${berharga.length ? num(jml('harga')) : '-'}</td>
+    ${POT.map(k => `<td data-l="${LABEL[k]}">${num(jml(k))}</td>`).join('')}<td data-l="Total potongan">${num(semua)}</td>
+    <td data-l="Pengembalian">${berharga.length ? num(berharga.reduce((a,r) => a + r.harga - total(r), 0)) : '-'}</td><td class="aksi"></td></tr>`;
+}
+
+const batang = (nama, n, maks, kelas = '', teks = rp(n)) =>
+  `<div class="batang"><span>${esc(nama)}</span><div class="${kelas}"><i style="width:${maks ? n / maks * 100 : 0}%"></i></div><b>${teks}</b></div>`;
+function grafik(){
+  const semua = L().sumber.map(x => ({x, keluar: ringkasan(x).keluar}));
+  const maks = Math.max(0, ...semua.flatMap(s => [s.x.awal, s.keluar]));
+  document.getElementById('grafikDana').innerHTML = semua.map(({x, keluar}) => `<div class="grup"><h3>${esc(x.nama)}</h3>
+    ${batang('Dana masuk', x.awal, maks)}${batang('Dana keluar', keluar, maks, 'kel')}
+    <p class="catatan">${!x.awal ? 'Uang SD awal belum diisi.' : keluar > x.awal ? 'Kurang ' + rp(keluar - x.awal) : 'Sisa ' + rp(x.awal - keluar)}</p></div>`).join('');
+  const D = S(), total_ = ringkasan(D).keluar;
+  const pos = [...[['PPN','ppn'],['PPh 22','pph'],['Penanganan','tangan'],['Jasa admin','admin']].map(([n,k]) => [n, D.baris.reduce((a,r) => a + r[k], 0)]),
+    ...Object.entries(DAFTAR).map(([k,n]) => [n, jumlah(D[k])])].filter(p => p[1]).sort((a,b) => b[1] - a[1]);
+  document.getElementById('judulKeluar').textContent = 'Rincian pengeluaran ' + D.nama;
+  document.getElementById('grafikKeluar').innerHTML = pos.length
+    ? `<div class="grup">${pos.map(([n,v]) => batang(n, v, pos[0][1], 'kel', rp(v))).join('')}<p class="catatan">Total ${rp(total_)}. Terbesar: ${esc(pos[0][0])}, ${Math.round(pos[0][1] / total_ * 100)}% dari pengeluaran.</p></div>`
+    : '<p class="catatan">Belum ada pengeluaran di sumber dana ini.</p>';
 }
 
 function kosongkan(){ f.reset(); setTanggal(''); edit = -1; document.getElementById('simpan').textContent = 'Simpan'; document.getElementById('judulForm').textContent = 'Transaksi baru, ' + S().nama; pratinjau(); }
@@ -388,12 +470,12 @@ f.addEventListener('submit', e => {
   e.preventDefault();
   const r = {tanggal: el.tanggal.dataset.v || '', barang: el.barang.value.trim(), harga: angka(el.harga.value), jenis: el.jenis.value, persen: +el.persen.value};
   POT.forEach(k => r[k] = angka(el[k].value));
-  if (!total(r)) return alert('Isi harga atau minimal satu potongan.');
+  if (!total(r)) return beri('Isi harga atau minimal satu potongan.');
   if (edit < 0) S().baris.push(r); else S().baris[edit] = r;
-  simpan(); kosongkan(); tampil();
+  simpan(); dlgForm.close(); kosongkan(); tampil();
 });
 
-document.getElementById('isi').addEventListener('click', e => {
+document.getElementById('isi').addEventListener('click', async e => {
   const {ubah, hapus} = e.target.dataset;
   if (ubah !== undefined) {
     edit = +ubah;
@@ -405,15 +487,21 @@ document.getElementById('isi').addEventListener('click', e => {
     el.harga.value = r.harga ? num(r.harga) : '';
     document.getElementById('judulForm').textContent = 'Ubah transaksi, ' + S().nama;
     document.getElementById('simpan').textContent = 'Simpan perubahan';
-    pratinjau(); f.scrollIntoView();
+    pratinjau(); dlgForm.showModal();
   }
-  if (hapus !== undefined && confirm('Hapus baris nomor ' + (+hapus + 1) + '?')) {
+  if (hapus !== undefined && await tanya('Hapus baris nomor ' + (+hapus + 1) + '?', {ok:'Hapus', bahaya:true})) {
     S().baris.splice(+hapus, 1); simpan(); kosongkan(); tampil();
   }
 });
 
-judul.addEventListener('change', () => { L().judul = judul.value; simpan(); tampil(); });
-document.getElementById('batal').onclick = kosongkan;
+document.getElementById('ubahNama').onclick = async () => {
+  const n = await tanya('Nama laporan', {isian:L().judul, ok:'Simpan'});
+  if (n && n.trim()) { L().judul = n.trim(); simpan(); tampil(); }
+};
+const dlgForm = document.getElementById('dlgForm');
+document.getElementById('tambahTrx').onclick = () => { kosongkan(); dlgForm.showModal(); };
+document.getElementById('batal').onclick = () => dlgForm.close();
+dlgForm.addEventListener('close', () => { if (!dlgForm.open) kosongkan(); });
 document.getElementById('cetak').onclick = () => print();
 document.getElementById('unduh').onclick = () => {
   const a = document.createElement('a');
@@ -427,20 +515,20 @@ file.onchange = async () => {
   try {
     const d = naik(JSON.parse(await file.files[0].text()));
     if (!d) throw 0;
-    if (confirm('Ganti semua data sekarang dengan isi cadangan?')) { data = d; rusak = false; simpan(); kosongkan(); tampil(); }
-  } catch(e) { alert('File cadangan tidak cocok.'); }
+    if (await tanya('Ganti semua data sekarang dengan isi cadangan?', {ok:'Ganti', bahaya:true})) { data = d; rusak = false; simpan(); kosongkan(); tampil(); }
+  } catch(e) { beri('File cadangan tidak cocok.'); }
   file.value = '';
 };
 
 const pilih = i => { data.aktif = i; data.s = 0; simpan(); kosongkan(); tampil(); };
 document.getElementById('lap').onchange = e => pilih(+e.target.value);
-document.getElementById('baru').onclick = () => {
-  const n = prompt('Judul laporan baru:', 'BELANJA SIPLAH SDN KALISARI TAHUN ANGGARAN 2026 TAHAP 2');
+document.getElementById('baru').onclick = async () => {
+  const n = await tanya('Judul laporan baru', {isian:'BELANJA SIPLAH SDN KALISARI TAHUN ANGGARAN 2026 TAHAP 2', ok:'Buat'});
   if (n && n.trim()) { data.lap.push(laporan(n.trim(), L().sumber.map(x => dana(x.nama)))); pilih(data.lap.length - 1); }
 };
-document.getElementById('hapusLap').onclick = () => {
+document.getElementById('hapusLap').onclick = async () => {
   const n = L().sumber.reduce((a,x) => a + x.baris.length, 0);
-  if (!confirm('Hapus laporan "' + L().judul + '"?\n' + L().sumber.length + ' sumber dana, ' + n + ' transaksi SIPLah, beserta belanja lainnya ikut terhapus dan tidak bisa dikembalikan.')) return;
+  if (!await tanya('Hapus laporan "' + L().judul + '"?\n' + L().sumber.length + ' sumber dana, ' + n + ' transaksi SIPLah, beserta belanja lainnya ikut terhapus dan tidak bisa dikembalikan.', {ok:'Hapus laporan', bahaya:true})) return;
   data.lap.splice(data.aktif, 1);
   pilih(Math.max(0, data.aktif - 1));
 };
@@ -449,13 +537,13 @@ const daftar = document.getElementById('daftar');
 daftar.addEventListener('submit', e => {
   e.preventDefault();
   const {k} = e.target.dataset, {ket, n} = e.target.elements;
-  if (!ket.value.trim() || !angka(n.value)) return alert('Isi keterangan dan jumlah.');
+  if (!ket.value.trim() || !angka(n.value)) return beri('Isi keterangan dan jumlah.');
   S()[k].push({ket: ket.value.trim(), n: angka(n.value)});
   simpan(); tampil();
 });
-daftar.addEventListener('click', e => {
+daftar.addEventListener('click', async e => {
   const {k, i} = e.target.dataset;
-  if (i !== undefined && confirm('Hapus ' + S()[k][i].ket + '?')) { S()[k].splice(+i, 1); simpan(); tampil(); }
+  if (i !== undefined && await tanya('Hapus ' + S()[k][i].ket + '?', {ok:'Hapus', bahaya:true})) { S()[k].splice(+i, 1); simpan(); tampil(); }
 });
 
 // titik ribuan saat mengetik, posisi kursor dihitung dari kanan
@@ -489,14 +577,14 @@ document.getElementById('tutupSumber').onclick = () => dlg.close();
 fs.addEventListener('submit', e => {
   e.preventDefault();
   const nama = fs.elements.nama.value.trim(), awal = angka(fs.elements.awal.value);
-  if (!nama) return alert('Isi nama sumber dana.');
-  if (L().sumber.some(x => x.nama.toLowerCase() === nama.toLowerCase() && !(ubahSumber && x === S()))) return alert('Nama itu sudah dipakai.');
+  if (!nama) return beri('Isi nama sumber dana.');
+  if (L().sumber.some(x => x.nama.toLowerCase() === nama.toLowerCase() && !(ubahSumber && x === S()))) return beri('Nama itu sudah dipakai.');
   if (!ubahSumber) { L().sumber.push(dana(nama)); data.s = L().sumber.length - 1; }
   S().nama = nama; S().awal = awal;
   dlg.close(); simpan(); kosongkan(); tampil();
 });
-document.getElementById('hapusSumber').onclick = () => {
-  if (!confirm('Hapus sumber dana "' + S().nama + '" beserta SEMUA transaksinya (' + S().baris.length + ' transaksi SIPLah)?')) return;
+document.getElementById('hapusSumber').onclick = async () => {
+  if (!await tanya('Hapus sumber dana "' + S().nama + '" beserta SEMUA transaksinya (' + S().baris.length + ' transaksi SIPLah)?', {ok:'Hapus', bahaya:true})) return;
   L().sumber.splice(data.s, 1); data.s = 0;
   dlg.close(); simpan(); kosongkan(); tampil();
 };
@@ -553,7 +641,7 @@ let pinSimpan = null;
 try { pinSimpan = localStorage.getItem(KP); } catch(e) {}
 function layarKunci(){
   document.body.classList.add('terkunci');
-  document.querySelectorAll('dialog').forEach(d => d.close()); lihatSandi(false);
+  document.querySelectorAll('dialog:not(#tanya)').forEach(d => d.close()); lihatSandi(false);
   $('kunci').reset(); $('galat').textContent = '';
   $('labelPin').textContent = pinSimpan ? 'PIN' : 'Buat PIN (4-6 angka)';
   $('ulangBaris').hidden = $('lupa').hidden = false;
@@ -568,7 +656,7 @@ $('kunci').addEventListener('submit', e => {
     if (!/^\d{4,6}$/.test(p)) return $('galat').textContent = 'PIN harus 4 sampai 6 angka.';
     if (p !== $('pin2').value) return $('galat').textContent = 'PIN tidak sama.';
     pinSimpan = acak(p);
-    try { localStorage.setItem(KP, pinSimpan); } catch(e) { alert('PIN tidak bisa disimpan di browser ini.'); }
+    try { localStorage.setItem(KP, pinSimpan); } catch(e) { beri('PIN tidak bisa disimpan di browser ini.'); }
   } else if (acak(p) !== pinSimpan) {
     $('pin').value = '';
     return $('galat').textContent = 'PIN salah.';
@@ -576,12 +664,12 @@ $('kunci').addEventListener('submit', e => {
   document.body.classList.remove('terkunci');
 });
 $('kunciLagi').onclick = () => { kosongkan(); layarKunci(); };
-$('lupa').onclick = () => {
-  if (prompt('Lupa PIN akan MENGHAPUS semua data di perangkat ini. Pastikan punya file cadangan. Ketik HAPUS untuk lanjut.') !== 'HAPUS') return;
-  if (!sb) return alert('Sambungkan internet dulu, lalu coba lagi.');
+$('lupa').onclick = async () => {
+  if (await tanya('Lupa PIN akan MENGHAPUS semua data di perangkat ini. Pastikan punya file cadangan. Ketik HAPUS untuk lanjut.', {isian:'', ok:'Hapus data', bahaya:true}) !== 'HAPUS') return;
+  if (!sb) return beri('Sambungkan internet dulu, lalu coba lagi.');
   // keluar akun dulu: reset PIN tidak boleh membuka data server
   sb.auth.signOut({scope:'local'}).then(({error}) => {
-    if (error) return alert('Gagal keluar akun. Cek internet, lalu coba lagi.');
+    if (error) return beri('Gagal keluar akun. Cek internet, lalu coba lagi.');
     [KP, K, KOTOR, VERSI].forEach(x => localStorage.removeItem(x)); location.reload();
   });
 };
@@ -629,7 +717,13 @@ async function tarik(){
   const beda = JSON.stringify(data.lap) !== JSON.stringify(server.lap);
   if (beda && tetap) return kirim();  // server belum berubah: perubahan di sini yang terbaru
   if (beda) {
-    if ((ambil(KOTOR) || (!lama && ambil(K))) && !confirm('Data di server berbeda dengan perangkat ini.\nOK = pakai data SERVER.\nBatal = kirim data PERANGKAT INI ke server.')) { awan = ''; return kirim(); }
+    if (ambil(KOTOR) || (!lama && ambil(K))) {
+      sibuk = true;
+      const server_ = await tanya('Data di server berbeda dengan perangkat ini. Pilih data yang dipakai.', {ok:'Pakai data server', batal:'Kirim data perangkat ini', wajib:true});
+      sibuk = false;
+      if (server_ === null) { awan = null; return status('Belum disinkron.'); }
+      if (!server_) { awan = ''; return kirim(); }
+    }
     taruh(K + 'Sebelum', JSON.stringify(data));
     data = {aktif: server.lap[data.aktif] ? data.aktif : 0, s: data.s, lap: server.lap};
     rusak = false; kosongkan(); simpan(); tampil();
@@ -651,7 +745,7 @@ else {
   $('akun').addEventListener('submit', async e => {
     e.preventDefault();
     const {error} = await sb.auth.signInWithPassword({email: $('email').value.trim(), password: $('sandi').value});
-    if (error) alert('Gagal masuk: ' + error.message); else { $('akun').reset(); lihatSandi(false); }
+    if (error) beri('Gagal masuk: ' + error.message); else { $('akun').reset(); lihatSandi(false); }
   });
   $('keluar').onclick = () => sb.auth.signOut({scope:'local'});
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tarik(); });
