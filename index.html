@@ -117,10 +117,25 @@ dialog form{display:grid;gap:12px}
   #transaksi td.aksi:empty{display:none}
   #transaksi tfoot tr{background:var(--lembut)}
 }
-body.terkunci>:not(#kunci,#tanya){display:none!important}
-#kunci{display:none;max-width:320px;margin:10vh auto}
-body.terkunci>#kunci{display:grid;gap:12px}
-#kunci input{font-size:24px;text-align:center;letter-spacing:8px}
+body.terkunci>:not(#kunci,#tanya,.sketsa){display:none!important}
+body.terkunci{min-height:100vh;min-height:100dvh;display:grid;align-content:safe center;justify-content:center;grid-template-columns:min(400px,100%);padding:16px 20px;background-image:linear-gradient(rgb(46 111 255/.07) 1px,transparent 1px),linear-gradient(90deg,rgb(46 111 255/.07) 1px,transparent 1px);background-size:28px 28px}
+#kunci{display:none}
+body.terkunci>#kunci{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;margin:0;padding:24px;border:2px solid var(--teks);border-radius:20px;box-shadow:6px 6px 0 var(--aksen)}
+#kunci h1{font-size:22px;font-weight:700}
+#kunci h2{font-size:17px;margin-top:12px}
+#kunci p{margin:0;font-size:13px;color:var(--teks2)}
+#kunci .logo{width:64px;height:64px}
+.pin{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,44px));justify-content:center;width:100%;gap:8px;height:52px;margin-top:4px}
+.pin i{display:grid;place-items:center;border:2px solid var(--teks);border-radius:10px;font:600 24px/1 "JetBrains Mono",monospace;font-style:normal}
+.pin input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.pin:focus-within i.kini{border-color:var(--aksen);box-shadow:0 0 0 2px var(--aksen)}
+#kunci.salah .pin i{border-color:var(--bahaya);color:var(--bahaya)}
+#keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+#keypad button{height:56px;display:grid;place-items:center;border:2px solid var(--teks);border-radius:12px;box-shadow:3px 3px 0 var(--teks);font:600 22px "JetBrains Mono",monospace;touch-action:manipulation}
+#keypad button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--teks)}
+#keypad svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mataPin[aria-pressed=true]{background:var(--pilih);color:var(--aksen)}
+#lupa{font-size:13px}
 #galat{color:var(--bahaya);min-height:1.5em;margin:0}
 h1{letter-spacing:-.02em}
 input,select,button{border-radius:10px}
@@ -132,6 +147,95 @@ button:active{transform:scale(.97)}
 .sketsa{position:absolute;overflow:visible;pointer-events:none;fill:none;stroke:var(--pensil);z-index:4}
 .sketsa text{fill:none;stroke-width:.6;white-space:pre}
 .sketsa .ukur{fill:var(--pensil);stroke:none;font:9px "JetBrains Mono",monospace}
+/* penyempurnaan tampilan: hanya layar, cetak tidak ikut berubah */
+@media screen{
+:root{--i-dompet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M16 13h2'/%3E%3C/svg%3E");--i-keluar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E");--i-sisa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5 5L20 6'/%3E%3C/svg%3E");--i-cetak:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9V3h10v6M7 18H4v-8h16v8h-3M7 14h10v7H7z'/%3E%3C/svg%3E");--i-unduh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E");--i-pulih:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V5M7 9l5-5 5 5M5 20h14'/%3E%3C/svg%3E");--i-gembok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");--i-kosong:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6zM15 3v4h4M9 12h6M9 16h4'/%3E%3C/svg%3E");--bayang:0 1px 2px rgb(2 6 23/.05),0 4px 16px rgb(2 6 23/.05)}
+*{scrollbar-width:thin;scrollbar-color:#c3c8d2 transparent}
+.kartu{border-radius:16px;box-shadow:var(--bayang)}
+h2{font-size:16px;letter-spacing:-.01em}
+.kepala{margin-bottom:12px;gap:12px}
+input,select,button{transition:background-color .18s,border-color .18s,box-shadow .18s,transform .15s}
+input:hover,select:hover{border-color:#565b64}
+input:focus,select:focus{border-color:var(--aksen);box-shadow:0 0 0 3px rgb(29 71 200/.14)}
+button.utama{box-shadow:0 1px 2px rgb(2 6 23/.18)}
+label{font-weight:500}
+label input,label select{font-weight:400}
+#cetak::before,#unduh::before,#pulih::before,#kunciLagi::before{content:'';display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-4px;background:currentColor;mask:var(--i) center/contain no-repeat;-webkit-mask:var(--i) center/contain no-repeat}
+#cetak{--i:var(--i-cetak)}#unduh{--i:var(--i-unduh)}#pulih{--i:var(--i-pulih)}#kunciLagi{--i:var(--i-gembok)}
+
+/* tiga angka utama */
+.angka3{gap:12px;align-items:stretch}
+.angka3>label{position:relative;align-content:space-between;gap:8px;border:1px solid var(--garis);border-radius:12px;padding:14px 16px;min-width:0;background:var(--bg)}
+.angka3>label::after{content:'';position:absolute;top:14px;right:14px;width:20px;height:20px;background:var(--aksen);mask:var(--i) center/contain no-repeat;-webkit-mask:var(--i) center/contain no-repeat}
+.angka3>label:nth-child(1){--i:var(--i-dompet)}.angka3>label:nth-child(2){--i:var(--i-keluar)}.angka3>label:nth-child(3){--i:var(--i-sisa)}
+.angka3>label:nth-child(3){background:var(--pilih);border-color:#c3d0f7}
+.angka3 b,#awal{font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.3;letter-spacing:-.02em;overflow-wrap:anywhere}
+.angka3 b{min-height:48px;align-content:center}
+.angka3 b.belum{font-size:15px}
+#awal{min-height:48px;padding-block:4px}
+dl{gap:8px;border:0;padding:0}
+dl div{border:1px solid var(--garis);border-radius:8px;padding:6px 12px;align-items:baseline}
+dd{font-size:14px}
+
+/* sumber dana dan grafik */
+#sumber button{border-radius:12px;gap:2px}
+#sumber b{font-size:16px}
+.grup{margin-top:12px;padding-top:12px;border-top:1px solid var(--garis)}
+.grup:first-child{border:0;padding-top:0}
+.batang{min-height:32px}
+.batang b{font-size:14px}
+.batang>div{background:var(--lembut);border-radius:0 6px 6px 0}
+
+/* tabel */
+.wrap{border-radius:10px}
+th{font-weight:600}
+th,td{padding-inline:10px}
+tbody tr{transition:background-color .15s}
+tbody tr:hover{background:#f5f7ff}
+td small{font-size:12px;line-height:1.4}
+tfoot td{background:var(--lembut);font-size:14px}
+td.aksi button{border-color:var(--garis);background:var(--kartu);padding-inline:12px;font-size:13px}
+td.aksi button+button{margin-left:6px}
+td.aksi button.bahaya:hover{background:#fdf0ee;border-color:var(--bahaya)}
+.kosong::before{content:'';display:block;width:32px;height:32px;margin:16px auto 8px;background:var(--tepi);mask:var(--i-kosong) center/contain no-repeat;-webkit-mask:var(--i-kosong) center/contain no-repeat}
+.kosong{padding-bottom:16px}
+
+/* modal */
+dialog{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:20px;border-radius:16px}
+dialog h2{font-size:18px}
+#pesan{line-height:1.6}
+#dlgForm .tombol{position:sticky;bottom:-20px;background:var(--kartu);padding:12px 0 20px;margin:0;border-top:1px solid var(--garis)}
+.kaki-dialog{margin-top:4px}
+.kaki-dialog button{min-width:96px}
+.hari button{border-radius:8px}
+}
+@media screen and (min-width:601px){
+#transaksi .wrap{max-height:70vh;overflow:auto}
+#transaksi thead th{position:sticky;top:0;z-index:1}
+#transaksi tfoot td{position:sticky;bottom:0}
+}
+@media screen and (max-width:600px){
+.kartu{padding:16px 14px}
+.kepala>div{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.kepala>div>button{flex:1}
+#transaksi tr{border-radius:12px;padding:12px;gap:10px 8px;background:var(--kartu)}
+#transaksi td.no{padding-bottom:8px;border-bottom:1px solid var(--garis)}
+#transaksi td.aksi{gap:8px}
+#transaksi td.aksi button+button{margin:0}
+#transaksi td.aksi button{flex:1}
+#transaksi tfoot tr{background:var(--lembut)}
+#transaksi tfoot td{background:none}
+.tiga .kartu form{grid-template-columns:1fr 1fr}
+.tiga .kartu form input[name=ket]{grid-column:1/-1}
+.kaki-dialog button{flex:1}
+.kaki-dialog .kiri{margin:0}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+dialog{opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s,overlay .18s allow-discrete,display .18s allow-discrete}
+dialog[open]{opacity:1;transform:none}
+dialog::backdrop{transition:background-color .18s,overlay .18s allow-discrete,display .18s allow-discrete}
+@starting-style{dialog[open]{opacity:0;transform:translateY(8px)}}
+}
 @media print{
   .sketsa,#putar{display:none!important}
   .kartu{box-shadow:none;opacity:1!important}
@@ -159,12 +263,24 @@ button:active{transform:scale(.97)}
 </head>
 <body class="terkunci">
 <form id="kunci" class="kartu" autocomplete="off">
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1d47c8"/><path d="M19 13h26v38l-4.3-3-4.4 3-4.3-3-4.3 3-4.4-3-4.3 3z" fill="#fff"/><path d="M25 24h14M25 32h14M25 40h8" stroke="#1d47c8" stroke-width="3" stroke-linecap="round"/></svg>
   <h1>Potongan SIPLah</h1>
-  <label><span id="labelPin">PIN</span><input id="pin" type="password" inputmode="numeric" maxlength="6" required></label>
-  <label id="ulangBaris">Ulangi PIN<input id="pin2" type="password" inputmode="numeric" maxlength="6"></label>
+  <p>Catatan belanja SDN Kalisari</p>
+  <h2 id="labelPin" aria-live="polite">Masukkan PIN</h2>
+  <p id="ketPin"></p>
+  <span class="pin"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+    <input id="pin" type="password" inputmode="none" maxlength="6" aria-labelledby="labelPin"></span>
   <p id="galat" role="alert"></p>
-  <button class="utama" id="masuk">Masuk</button>
-  <button type="button" class="teks" id="lupa">Lupa PIN</button>
+  <div id="keypad">
+    <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+    <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+    <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+    <button type="button" id="mataPin" aria-label="Lihat PIN" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button type="button">0</button>
+    <button type="button" id="hapusPin" aria-label="Hapus satu angka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13v14H8l-6-7zM11 9l6 6M17 9l-6 6"/></svg></button>
+  </div>
+  <p>PIN mengunci layar, sinkron data memakai login akun<br>Dibuat oleh Salman Alfarisi, S.Pd.</p>
+  <button type="button" class="teks" id="lupa">Lupa PIN (data di perangkat dihapus)</button>
 </form>
 <header class="atas">
   <h1>Potongan SIPLah</h1>
@@ -661,32 +777,73 @@ const acak = p => String([...'siplah' + p].reduce((h,c) => Math.imul(h ^ c.charC
 const $ = id => document.getElementById(id);
 let pinSimpan = null;
 try { pinSimpan = localStorage.getItem(KP); } catch(e) {}
+// PIN: keypad layar + keyboard fisik mengisi satu input; 6 kotak hanya tampilannya
+const diam = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pinPertama = '', jedaPin = null;
+function gambarPin(){
+  const i = $('pin'), lihat = $('mataPin').getAttribute('aria-pressed') === 'true';
+  i.value = i.value.replace(/\D/g, '').slice(0, 6);
+  i.parentElement.querySelectorAll('i').forEach((k,n) => {
+    k.textContent = n < i.value.length ? (lihat ? i.value[n] : '•') : '';
+    k.classList.toggle('kini', n === Math.min(i.value.length, 5));
+  });
+}
+function judulPin(){
+  $('labelPin').textContent = pinSimpan ? 'Masukkan PIN' : pinPertama ? 'Ulangi PIN' : 'Buat PIN baru';
+  $('ketPin').textContent = pinSimpan ? '' : 'PIN 6 angka';
+}
+// tahan sebentar supaya titik terakhir terlihat, lalu kosongkan
+function lanjutPin(ms){
+  jedaPin = setTimeout(() => { jedaPin = null; $('pin').value = ''; $('kunci').classList.remove('salah'); judulPin(); gambarPin(); }, ms);
+}
+function salahPin(pesan){
+  $('galat').textContent = pesan; $('kunci').classList.add('salah');
+  if (!diam()) $('kunci').animate([0,-10,10,-6,6,0].map(x => ({transform:`translateX(${x}px)`})), 350);
+  lanjutPin(600);
+}
+function buka(){
+  henti(); document.body.classList.remove('terkunci'); $('pin').value = ''; gambarPin();
+  document.fonts.ready.then(putar);
+}
+function periksaPin(){
+  if (jedaPin) return;
+  gambarPin(); $('galat').textContent = '';
+  const p = $('pin').value;
+  if (pinSimpan) {  // PIN lama 4-5 angka tetap bisa: dicocokkan mulai angka ke-4
+    if (p.length >= 4 && acak(p) === pinSimpan) return buka();
+    if (p.length === 6) salahPin('PIN salah');
+  } else if (p.length === 6) {
+    if (!pinPertama) { pinPertama = p; return lanjutPin(200); }
+    if (p !== pinPertama) { pinPertama = ''; return salahPin('PIN tidak sama, buat lagi'); }
+    pinSimpan = acak(p); pinPertama = '';
+    try { localStorage.setItem(KP, pinSimpan); } catch(e) { beri('PIN tidak bisa disimpan di browser ini.'); }
+    buka();
+  }
+}
+$('pin').addEventListener('input', periksaPin);
+$('keypad').addEventListener('pointerdown', e => e.preventDefault());  // fokus tetap di input
+$('keypad').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || jedaPin) return;
+  if (b.id === 'mataPin') { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); return gambarPin(); }
+  $('pin').value = b.id === 'hapusPin' ? $('pin').value.slice(0, -1) : $('pin').value + b.textContent;
+  periksaPin();
+});
+$('kunci').addEventListener('submit', e => { e.preventDefault(); if (pinSimpan && $('pin').value && !jedaPin) salahPin('PIN salah'); });
 function layarKunci(){
-  henti();
+  henti(); clearTimeout(jedaPin); jedaPin = null; pinPertama = '';
   document.body.classList.add('terkunci');
   document.querySelectorAll('dialog:not(#tanya)').forEach(d => d.close()); lihatSandi(false);
-  $('kunci').reset(); $('galat').textContent = '';
-  $('labelPin').textContent = pinSimpan ? 'PIN' : 'Buat PIN (4-6 angka)';
-  $('ulangBaris').hidden = $('lupa').hidden = false;
-  $('ulangBaris').style.display = pinSimpan ? 'none' : '';
+  $('kunci').reset(); $('kunci').classList.remove('salah'); $('mataPin').setAttribute('aria-pressed', false);
+  $('galat').textContent = ''; judulPin(); gambarPin();
   $('lupa').hidden = !pinSimpan;
-  $('pin').focus();
+  $('pin').focus({preventScroll:true});
+  // sketsa pensil singkat (sekitar 1 detik) untuk kartu PIN
+  document.fonts.ready.then(() => {
+    if (diam() || !document.body.classList.contains('terkunci')) return;
+    sketsa($('kunci'), 0); gerak.forEach(a => a.playbackRate = 2.5);
+  });
 }
-$('kunci').addEventListener('submit', e => {
-  e.preventDefault();
-  const p = $('pin').value;
-  if (!pinSimpan) {
-    if (!/^\d{4,6}$/.test(p)) return $('galat').textContent = 'PIN harus 4 sampai 6 angka.';
-    if (p !== $('pin2').value) return $('galat').textContent = 'PIN tidak sama.';
-    pinSimpan = acak(p);
-    try { localStorage.setItem(KP, pinSimpan); } catch(e) { beri('PIN tidak bisa disimpan di browser ini.'); }
-  } else if (acak(p) !== pinSimpan) {
-    $('pin').value = '';
-    return $('galat').textContent = 'PIN salah.';
-  }
-  document.body.classList.remove('terkunci');
-  document.fonts.ready.then(putar);
-});
 $('kunciLagi').onclick = () => { kosongkan(); layarKunci(); };
 $('lupa').onclick = async () => {
   if (await tanya('Lupa PIN akan MENGHAPUS semua data di perangkat ini. Pastikan punya file cadangan. Ketik HAPUS untuk lanjut.', {isian:'', ok:'Hapus data', bahaya:true}) !== 'HAPUS') return;
@@ -735,7 +892,7 @@ function sketsa(kartu, tunda){
   let n = 0;
   const kotak = r => { const j = tunda + T(280) + Math.min(n++, 60) * 14 + Math.random() * 120; gores(svg(s, 'rect', {x:r.x, y:r.y, width:r.w, height:r.h, rx:Math.min(8, r.h / 2), 'stroke-opacity':.65}), j, T(300), hapus); };
   // tombol, isian, sel tabel
-  [...kartu.querySelectorAll('input:not([type=file]),select,button,td,th')].slice(0, 120).forEach(e => { const r = e.getBoundingClientRect(); if (dalam(r)) kotak(lokal(r)); });
+  [...kartu.querySelectorAll('input:not([type=file]):not(#pin),select,button,td,th,.pin i')].slice(0, 120).forEach(e => { const r = e.getBoundingClientRect(); if (dalam(r)) kotak(lokal(r)); });
   // batang grafik: digambar rata-rata dulu, lalu menyesuaikan ke nilai asli
   const batang = [...kartu.querySelectorAll('.batang i')].map(e => lokal(e.getBoundingClientRect()));
   const rata = batang.reduce((a,b) => a + b.w, 0) / (batang.length || 1);
@@ -751,7 +908,8 @@ function sketsa(kartu, tunda){
     Object.assign(t.style, {font:`${c.fontWeight} ${c.fontSize} ${c.fontFamily}`});
     const muat = r.height < parseFloat(c.fontSize) * 2;  // teks lebih dari satu baris cukup dikotaki
     if (!muat) { t.remove(); kotak(q); continue; }
-    const m = ANGKA.exec(teks), nilai = m && +m[2].replace(/\./g, '');
+    const m = kartu.id !== 'kunci' && ANGKA.exec(teks),  // tombol angka keypad tidak ikut dihitung naik
+      nilai = m && +m[2].replace(/\./g, '');
     t.textContent = m ? m[1] + '0' : teks;
     if (m) hitungNaik(tunda + T(1200), T(700), p => t.textContent = m[1] + num(Math.round(nilai * p)));
     gerak.push(t.animate([{clipPath:'inset(-4px 100% -4px 0)'}, {clipPath:'inset(-4px 0 -4px 0)'}], {delay:tunda + T(360) + Math.min(i++, 80) * 10, duration:T(400), fill:'both'}),
@@ -770,6 +928,9 @@ $('putar').onclick = putar;
 addEventListener('resize', henti);
 addEventListener('beforeprint', henti);
 layarKunci();
+
+// tampilan saja: angka utama memudar masuk saat nilainya berubah
+['keluarTotal','akhir'].forEach(id => new MutationObserver(() => { if (!diam()) $(id).animate([{opacity:.3},{opacity:1}], 200); }).observe($(id), {childList:true}));
 
 // sinkron: satu baris per akun; kolom versi mencegah perangkat lama menimpa data yang lebih baru
 const KOTOR = K + 'BelumTerkirim', VERSI = K + 'Versi';
