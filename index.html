@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Potongan SIPLah</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#f4f5f4;--kartu:#fff;--teks:#191b1a;--teks2:#565c59;--garis:#e1e4e2;--tepi:#868d89;--aksen:#14603f;--aksen2:#0f4a30;--lembut:#f0f2f1;--pilih:#edf5f1;--bahaya:#a52a1f}
+:root{--bg:#fafaf8;--kartu:#fff;--teks:#0a0c10;--teks2:#565b64;--garis:#e7e9ef;--tepi:#858a96;--aksen:#1d47c8;--aksen2:#163a9f;--lembut:#f3f4f6;--pilih:#eef2ff;--bahaya:#a52a1f;--pensil:#2e6fff;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 auto;padding:0 20px 40px;max-width:1200px;background:var(--bg);color:var(--teks);font-variant-numeric:tabular-nums}
+body{font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 auto;padding:0 20px 88px;max-width:1200px;background:var(--bg);color:var(--teks);font-variant-numeric:tabular-nums}
 h1{font-size:18px;font-weight:600;margin:0}
 h2{font-size:15px;font-weight:600;margin:0}
 input,select,button{font:inherit;min-height:44px;padding:8px 12px;border:1px solid var(--tepi);border-radius:8px;min-width:0;background:var(--kartu);color:var(--teks)}
@@ -68,11 +70,11 @@ td.aksi{padding:0 4px}
 .duagrafik{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));align-items:start}
 .grup{margin-top:16px}
 .grup h3{border:0;padding:0;margin:0 0 4px;color:var(--teks)}
-.batang{display:grid;grid-template-columns:112px 1fr 104px;gap:8px;align-items:center;min-height:28px;font-size:13px}
+.batang{display:grid;grid-template-columns:140px 1fr 104px;gap:8px;align-items:center;min-height:28px;font-size:13px}
 .batang span{color:var(--teks2)}
 .batang b{text-align:right;font-weight:600}
-.batang i{display:block;height:12px;border-radius:0 4px 4px 0;background:#1f6fb2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.batang .kel i{background:#c2621a}
+.batang i{display:block;height:12px;border-radius:0 4px 4px 0;background:#7c9fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.batang .kel i{background:#1d47c8}
 .catatan{font-size:13px;color:var(--teks2);margin:4px 0 0}
 .tiga{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
 .tiga .kartu form{display:grid;grid-template-columns:1fr 112px auto;gap:8px;margin-top:12px}
@@ -101,7 +103,7 @@ dialog form{display:grid;gap:12px}
 .kaki-dialog{flex-wrap:wrap;display:flex;gap:8px;justify-content:flex-end}
 .kaki-dialog .kiri{margin-right:auto}
 .bawah{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:16px;border-top:1px solid var(--garis)}
-@media(max-width:600px){.bar select{flex-basis:100%}body{padding:0 12px 32px}form#f{grid-template-columns:1fr 1fr}form#f>label:nth-of-type(-n+5){grid-column:1/-1}.angka3{grid-template-columns:1fr;gap:8px}.tombol .utama{flex:1;min-width:0}}
+@media(max-width:600px){.bar select{flex-basis:100%}body{padding:0 12px 88px}form#f{grid-template-columns:1fr 1fr}form#f>label:nth-of-type(-n+5){grid-column:1/-1}.angka3{grid-template-columns:1fr;gap:8px}.tombol .utama{flex:1;min-width:0}}
 @media screen and (max-width:600px){
   #transaksi thead{display:none}
   #transaksi table,#transaksi tbody,#transaksi tfoot{display:block}
@@ -120,7 +122,19 @@ body.terkunci>:not(#kunci,#tanya){display:none!important}
 body.terkunci>#kunci{display:grid;gap:12px}
 #kunci input{font-size:24px;text-align:center;letter-spacing:8px}
 #galat{color:var(--bahaya);min-height:1.5em;margin:0}
+h1{letter-spacing:-.02em}
+input,select,button{border-radius:10px}
+.kartu{box-shadow:0 2px 8px rgb(2 6 23/.06);padding:20px}
+#awal,.angka3 b{letter-spacing:-.02em}
+.batang i{background-image:repeating-linear-gradient(135deg,rgb(255 255 255/.32) 0 1.5px,transparent 1.5px 6px)}
+button:active{transform:scale(.97)}
+#putar{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:5;border:0;border-radius:99px;background:var(--teks);color:var(--bg);padding:8px 20px;box-shadow:0 16px 40px -12px rgb(2 6 23/.4)}
+.sketsa{position:absolute;overflow:visible;pointer-events:none;fill:none;stroke:var(--pensil);z-index:4}
+.sketsa text{fill:none;stroke-width:.6;white-space:pre}
+.sketsa .ukur{fill:var(--pensil);stroke:none;font:9px "JetBrains Mono",monospace}
 @media print{
+  .sketsa,#putar{display:none!important}
+  .kartu{box-shadow:none;opacity:1!important}
   @page{size:A4 landscape;margin:12mm}
   body{background:#fff;padding:0;max-width:none;line-height:1.3}
   .atas,.bar,#sumber,#akun,form,.aksi,.bawah,button,dialog{display:none!important}
@@ -136,7 +150,7 @@ body.terkunci>#kunci{display:grid;gap:12px}
   label{font-size:11px}
   #awal{border:0;padding:0}
   dl{margin-top:4px;padding-top:4px;font-size:11px}
-  .tiga{grid-template-columns:repeat(3,1fr);gap:8px}
+  .tiga{grid-template-columns:repeat(2,1fr);gap:8px}
   .tiga .kartu,.duagrafik .kartu{break-inside:avoid}
   .duagrafik{grid-template-columns:1fr 1fr;gap:8px}
   .batang{min-height:18px;font-size:11px}
@@ -208,6 +222,8 @@ body.terkunci>#kunci{display:grid;gap:12px}
   <button type="button" id="pulih">Pulihkan cadangan</button>
   <input type="file" id="file" accept=".json" hidden>
 </div>
+
+<button type="button" id="putar" aria-label="Putar ulang animasi">&#8635; Putar ulang</button>
 
 <dialog id="dlgForm" aria-labelledby="judulForm">
 <form id="f">
@@ -291,8 +307,8 @@ const CONTOH = [
   ['',7434,337,10000,3750], ['',0,0,0,64143], ['',0,0,0,64143], ['',0,0,0,153662]
 ].map(([tanggal,ppn,pph,tangan,admin]) => ({tanggal, barang:'', harga:0, jenis:'termasuk', ppn, pph, tangan, admin}));
 
-const DAFTAR = {perangko:'Belanja Perangko', atk:'ATK + Cetak', pajak:'Bayar Pajak'};
-const dana = (nama, baris=[]) => ({nama, awal:0, baris, perangko:[], atk:[], pajak:[]});
+const DAFTAR = {perlengkapan:'Belanja Perlengkapan Laporan', pajak:'Bayar Pajak'};
+const dana = (nama, baris=[]) => ({nama, awal:0, baris, perlengkapan:[], pajak:[]});
 const UTAMA = 'BOS Reguler';
 const laporan = (judul, sumber=[dana(UTAMA)]) => ({judul, sumber});
 const contoh = a => a.map(([tanggal,ppn,pph,tangan,admin]) => ({tanggal, barang:'', harga:0, jenis:'termasuk', ppn, pph, tangan, admin}));
@@ -301,8 +317,8 @@ const T2025 = laporan('BELANJA SIPLAH SDN KALISARI TAHUN ANGGARAN 2025 TAHAP 1',
   ['1504',544940,24765,70000,274933], ['1306',403317,20305,80000,223250], ['1606',400012,20379,50000,223813],
   ['1806',39640,4001,20000,42000], ['2406',0,2200,5000,22000], ['2606',109620,4980,10000,55293]
 ])), {
-  perangko: Array.from({length:9}, () => ({ket:'Perangko', n:12500})),
-  atk: [['Cetak pajak',19000],['Lem',3000],['FC pajak',14500],['Snelhecter',15000],['Odner',25000]].map(([ket,n]) => ({ket,n})),
+  perlengkapan: [...Array.from({length:9}, () => ({ket:'Perangko', n:12500})),
+    ...[['Cetak pajak',19000],['Lem',3000],['FC pajak',14500],['Snelhecter',15000],['Odner',25000]].map(([ket,n]) => ({ket,n}))],
   pajak: [{ket:'Bayar pajak', n:227400}],
   awal: 5800000
 })]);
@@ -311,7 +327,7 @@ const T2026 = laporan('BELANJA SIPLAH SDN KALISARI TAHUN ANGGARAN 2026 TAHAP 1',
 const jumlah = a => a.reduce((t,x) => t + x.n, 0);
 function ringkasan(L){  // L = satu sumber dana
   const potong = L.baris.reduce((a,r) => a + total(r), 0);
-  const keluar = potong + jumlah(L.perangko) + jumlah(L.atk) + jumlah(L.pajak);
+  const keluar = potong + jumlah(L.perlengkapan) + jumlah(L.pajak);
   return {potong, keluar, sisa: L.awal - keluar};
 }
 
@@ -329,11 +345,15 @@ const barisSah = r => r && POT.every(k => Number.isFinite(r[k])) && Number.isFin
 const sahDana = S => S && typeof S.nama === 'string' && Array.isArray(S.baris) && S.baris.every(barisSah) && Number.isFinite(S.awal) &&
   Object.keys(DAFTAR).every(k => Array.isArray(S[k]) && S[k].every(x => x && Number.isFinite(x.n)));
 const sah = L => L && Array.isArray(L.sumber) && L.sumber.length && L.sumber.every(sahDana);
-// laporan lama (tanpa sumber dana) dipindah utuh ke satu sumber dana
+// format lama dipindah utuh: tanpa sumber dana -> satu sumber dana; perangko + ATK -> perlengkapan laporan
 function pindah(L){
-  if (!L || L.sumber || !Array.isArray(L.baris)) return L;
-  const {judul, ...isi} = L;
-  return {judul, sumber:[{nama:UTAMA, ...isi}]};
+  if (L && !L.sumber && Array.isArray(L.baris)) { const {judul, ...isi} = L; L = {judul, sumber:[{nama:UTAMA, ...isi}]}; }
+  if (L && Array.isArray(L.sumber)) L.sumber.forEach(S => {
+    if (!S || !(S.perangko || S.atk)) return;
+    S.perlengkapan = [...(S.perlengkapan || []), ...(S.perangko || []), ...(S.atk || [])];
+    delete S.perangko; delete S.atk;
+  });
+  return L;
 }
 // format paling lama {judul, baris} dipertahankan, lalu contoh 2025 ditambahkan
 function naik(d){
@@ -343,6 +363,7 @@ function naik(d){
   return lap.every(sah) && lap[d.aktif] ? {aktif:d.aktif, s:d.s || 0, lap} : null;
 }
 console.assert(ringkasan(naik({aktif:0, lap:[{judul:'x', baris:[], perangko:[{ket:'a',n:5}], atk:[], pajak:[], awal:20}]}).lap[0].sumber[0]).sisa === 15, 'pindah data lama salah');
+console.assert(ringkasan(pindah({judul:'y', baris:[], perangko:[{ket:'a',n:5}], atk:[{ket:'b',n:7}], pajak:[], awal:20}).sumber[0]).sisa === 8, 'gabung perlengkapan salah');
 
 // pengganti alert/confirm/prompt; antre supaya tidak saling menimpa
 let antre = Promise.resolve();
@@ -371,6 +392,7 @@ try {
   const s = localStorage.getItem(K);
   if (s) {
     if (!s.includes('"sumber"')) localStorage.setItem(K + 'SebelumSumberDana', s);
+    if (s.includes('"atk"')) localStorage.setItem(K + 'SebelumPerlengkapan', s);
     const d = naik(JSON.parse(s)); if (d) data = d; else rusak = true;
   }
 } catch(e) { rusak = true; }
@@ -640,6 +662,7 @@ const $ = id => document.getElementById(id);
 let pinSimpan = null;
 try { pinSimpan = localStorage.getItem(KP); } catch(e) {}
 function layarKunci(){
+  henti();
   document.body.classList.add('terkunci');
   document.querySelectorAll('dialog:not(#tanya)').forEach(d => d.close()); lihatSandi(false);
   $('kunci').reset(); $('galat').textContent = '';
@@ -662,6 +685,7 @@ $('kunci').addEventListener('submit', e => {
     return $('galat').textContent = 'PIN salah.';
   }
   document.body.classList.remove('terkunci');
+  document.fonts.ready.then(putar);
 });
 $('kunciLagi').onclick = () => { kosongkan(); layarKunci(); };
 $('lupa').onclick = async () => {
@@ -673,6 +697,78 @@ $('lupa').onclick = async () => {
     [KP, K, KOTOR, VERSI].forEach(x => localStorage.removeItem(x)); location.reload();
   });
 };
+
+// animasi "sketsa pensil": kerangka digambar biru, angka dihitung dari nol, lalu UI asli mengisi
+const JEDA = 450, TEMPO = 1.3;  // JEDA = jarak antar kartu (ms); TEMPO > 1 lebih lambat
+const BLOK = '.atas,.bar,#sumber,main-kartu,.duagrafik>.kartu,.tiga>.kartu,.bawah'.replace('main-kartu', 'body>section.kartu');
+const NS = 'http://www.w3.org/2000/svg', ANGKA = /^(-?(?:Rp)?)(\d{1,3}(?:\.\d{3})*|\d+)$/;
+let lapisan = [], gerak = [], waktu = [], bingkai = [];
+function henti(){
+  waktu.forEach(clearTimeout); bingkai.forEach(cancelAnimationFrame); gerak.forEach(a => a.cancel()); lapisan.forEach(s => s.remove());
+  lapisan = []; gerak = []; waktu = []; bingkai = [];
+}
+const nanti = (ms, fn) => waktu.push(setTimeout(fn, ms));
+const svg = (induk, tag, atr) => { const e = document.createElementNS(NS, tag); for (const k in atr) e.setAttribute(k, atr[k]); induk.appendChild(e); return e; };
+// satu goresan: digambar lalu dihapus dengan arah yang sama
+function gores(e, mulai, lama, hapus){
+  e.setAttribute('pathLength', 1); e.style.strokeDasharray = 1;
+  gerak.push(e.animate([{strokeDashoffset:1}, {strokeDashoffset:0}], {delay:mulai, duration:lama, easing:'cubic-bezier(.22,.8,.24,1)', fill:'both'}),
+    e.animate([{strokeDashoffset:0}, {strokeDashoffset:-1}], {delay:hapus, duration:360, easing:'ease-in', fill:'forwards'}));
+}
+function hitungNaik(mulai, lama, fn){
+  nanti(mulai, () => { const t0 = performance.now(); const langkah = t => { const p = Math.min(1, Math.max(0, (t - t0) / lama)); fn(1 - (1 - p) ** 3); if (p < 1) bingkai.push(requestAnimationFrame(langkah)); }; bingkai.push(requestAnimationFrame(langkah)); });
+}
+function sketsa(kartu, tunda){
+  const K = kartu.getBoundingClientRect(), W = K.width, H = K.height, x0 = K.left + scrollX, y0 = K.top + scrollY;
+  const s = svg(document.body, 'svg', {class:'sketsa', width:W, height:H, 'aria-hidden':true});
+  s.style.left = x0 + 'px'; s.style.top = y0 + 'px';
+  lapisan.push(s);
+  const T = n => n * TEMPO, isi = T(1900), hapus = tunda + T(2100);
+  // garis bantu, tanda potong, bingkai
+  [`M0 -24V${H+24}`, `M${W} -24V${H+24}`, `M-24 0H${W+24}`, `M-24 ${H}H${W+24}`].forEach((d,i) => gores(svg(s, 'path', {d, 'stroke-opacity':.3}), tunda + i * 50, T(420), hapus));
+  gores(svg(s, 'rect', {width:W, height:H, rx:12, 'stroke-width':1.1}), tunda + T(90), T(520), hapus + 120);
+  const u = svg(s, 'text', {x:W/2, y:-6, class:'ukur', 'text-anchor':'middle'}); u.textContent = Math.round(W) + ' × ' + Math.round(H);
+  gerak.push(u.animate([{opacity:0}, {opacity:1, offset:.3}, {opacity:1, offset:.8}, {opacity:0}], {delay:tunda, duration:T(2300), fill:'both'}));
+
+  const dalam = r => r.width > 2 && r.height > 2 && r.right <= K.right + 1 && r.left >= K.left - 1;
+  const lokal = r => ({x:r.left - K.left, y:r.top - K.top, w:r.width, h:r.height});
+  let n = 0;
+  const kotak = r => { const j = tunda + T(280) + Math.min(n++, 60) * 14 + Math.random() * 120; gores(svg(s, 'rect', {x:r.x, y:r.y, width:r.w, height:r.h, rx:Math.min(8, r.h / 2), 'stroke-opacity':.65}), j, T(300), hapus); };
+  // tombol, isian, sel tabel
+  [...kartu.querySelectorAll('input:not([type=file]),select,button,td,th')].slice(0, 120).forEach(e => { const r = e.getBoundingClientRect(); if (dalam(r)) kotak(lokal(r)); });
+  // batang grafik: digambar rata-rata dulu, lalu menyesuaikan ke nilai asli
+  const batang = [...kartu.querySelectorAll('.batang i')].map(e => lokal(e.getBoundingClientRect()));
+  const rata = batang.reduce((a,b) => a + b.w, 0) / (batang.length || 1);
+  batang.forEach(b => { kotak({...b, w:rata}); const e = s.lastChild; hitungNaik(tunda + T(1200), T(700), p => e.setAttribute('width', rata + (b.w - rata) * p)); });
+  // tulisan pensil; angka naik dari nol
+  const jalan = document.createTreeWalker(kartu, NodeFilter.SHOW_TEXT);
+  for (let node = jalan.nextNode(), i = 0; node && i < 160; node = jalan.nextNode()) {
+    const teks = node.textContent.trim(), induk = node.parentElement;
+    if (!teks || induk.closest('option,select,svg')) continue;
+    const range = document.createRange(); range.selectNodeContents(node);
+    const r = range.getBoundingClientRect(); if (!dalam(r)) continue;
+    const c = getComputedStyle(induk), q = lokal(r), t = svg(s, 'text', {x:q.x, y:q.y + q.h / 2, 'dominant-baseline':'central'});
+    Object.assign(t.style, {font:`${c.fontWeight} ${c.fontSize} ${c.fontFamily}`});
+    const muat = r.height < parseFloat(c.fontSize) * 2;  // teks lebih dari satu baris cukup dikotaki
+    if (!muat) { t.remove(); kotak(q); continue; }
+    const m = ANGKA.exec(teks), nilai = m && +m[2].replace(/\./g, '');
+    t.textContent = m ? m[1] + '0' : teks;
+    if (m) hitungNaik(tunda + T(1200), T(700), p => t.textContent = m[1] + num(Math.round(nilai * p)));
+    gerak.push(t.animate([{clipPath:'inset(-4px 100% -4px 0)'}, {clipPath:'inset(-4px 0 -4px 0)'}], {delay:tunda + T(360) + Math.min(i++, 80) * 10, duration:T(400), fill:'both'}),
+      t.animate([{opacity:1}, {opacity:0}], {delay:hapus, duration:360, fill:'forwards'}));
+  }
+  gerak.push(kartu.animate([{opacity:0}, {opacity:1}], {delay:isi + tunda, duration:T(460), easing:'ease-out', fill:'backwards'}));
+  nanti(hapus + 600, () => s.remove());
+}
+function putar(){
+  henti();
+  if (document.body.classList.contains('terkunci') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  scrollTo(0, 0);
+  [...document.querySelectorAll(BLOK)].filter(e => e.getClientRects().length).forEach((e,i) => sketsa(e, i * JEDA));
+}
+$('putar').onclick = putar;
+addEventListener('resize', henti);
+addEventListener('beforeprint', henti);
 layarKunci();
 
 // sinkron: satu baris per akun; kolom versi mencegah perangkat lama menimpa data yang lebih baru
