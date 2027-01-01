@@ -352,6 +352,14 @@ button.tema{width:44px;height:44px;padding:0;display:grid;place-items:center}
 
 
 
+
+<div class="duagrafik">
+  <section class="kartu"><h2>Dana masuk dan keluar per sumber dana</h2><div id="grafikDana"></div></section>
+  <section class="kartu"><h2 id="judulKeluar"></h2><div id="grafikKeluar"></div></section>
+</div>
+
+<div class="tiga" id="daftar"></div>
+
 <section class="kartu" id="transaksi">
   <div class="kepala"><h2>Transaksi SIPLah</h2><button type="button" id="cetak">Cetak / PDF</button></div>
   <div class="wrap" tabindex="0" role="region" aria-label="Tabel transaksi, angka dalam rupiah"><table>
@@ -360,13 +368,6 @@ button.tema{width:44px;height:44px;padding:0;display:grid;place-items:center}
     <tfoot id="kaki"></tfoot>
   </table></div>
 </section>
-
-<div class="duagrafik">
-  <section class="kartu"><h2>Dana masuk dan keluar per sumber dana</h2><div id="grafikDana"></div></section>
-  <section class="kartu"><h2 id="judulKeluar"></h2><div id="grafikKeluar"></div></section>
-</div>
-
-<div class="tiga" id="daftar"></div>
 
 <div class="bawah">
   <button type="button" id="unduh">Unduh cadangan</button>
@@ -458,7 +459,7 @@ const CONTOH = [
   ['',7434,337,10000,3750], ['',0,0,0,64143], ['',0,0,0,64143], ['',0,0,0,153662]
 ].map(([tanggal,ppn,pph,tangan,admin]) => ({tanggal, barang:'', harga:0, jenis:'termasuk', ppn, pph, tangan, admin}));
 
-const DAFTAR = {perlengkapan:'Belanja Perlengkapan Laporan', pajak:'Bayar Pajak'};
+const DAFTAR = {perlengkapan:'Belanja Perlengkapan Laporan', pajak:'Bayar Tagihan Offline'};
 const dana = (nama, baris=[]) => ({nama, awal:0, baris, perlengkapan:[], pajak:[]});
 const UTAMA = 'BOS Reguler';
 const laporan = (judul, sumber=[dana(UTAMA)]) => ({judul, sumber});
@@ -967,6 +968,9 @@ function putar(){
 $('putar').onclick = putar;
 addEventListener('resize', henti);
 addEventListener('beforeprint', henti);
+// hasil cetak tetap seperti dulu: tabel transaksi di atas grafik
+addEventListener('beforeprint', () => document.querySelector('.duagrafik').before($('transaksi')));
+addEventListener('afterprint', () => $('daftar').after($('transaksi')));
 layarKunci();
 
 // tampilan saja: angka utama memudar masuk saat nilainya berubah
