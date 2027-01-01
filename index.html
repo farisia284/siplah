@@ -1007,10 +1007,12 @@ document.querySelectorAll('.tema').forEach(b => b.onclick = () => {
   const t = document.documentElement.dataset.tema === 'gelap' ? 'terang' : 'gelap';
   taruh('potonganSiplahTema', t);
   if (document.body.classList.contains('terkunci')) $('pin').focus({preventScroll:true});  // keyboard fisik tetap mengisi PIN
-  if (!document.startViewTransition || diam()) return pasangTema(t);
+  if (diam()) return pasangTema(t);
+  if (document.querySelector('.riak')) return;  // ketukan ganda saat animasi berjalan
   henti();
   const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
   const jari = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));  // sampai sudut terjauh
+  if (!document.startViewTransition) return riak(t, x, y, jari);
   // transisi warna tombol/isian dimatikan dulu, supaya tidak ada kotak putih tertinggal saat menyebar
   document.documentElement.classList.add('ganti');
   const vt = document.startViewTransition(() => pasangTema(t));
@@ -1018,6 +1020,19 @@ document.querySelectorAll('.tema').forEach(b => b.onclick = () => {
     {clipPath:[`circle(0 at ${x}px ${y}px)`, `circle(${jari}px at ${x}px ${y}px)`]}, {duration:550, easing:'ease-in-out', pseudoElement:'::view-transition-new(root)'}));
   vt.finished.finally(() => document.documentElement.classList.remove('ganti'));
 });
+
+// browser tanpa View Transitions: lingkaran warna tema baru menyebar, tema diganti di baliknya, lalu memudar
+function riak(t, x, y, jari){
+  const d = document.documentElement.appendChild(document.createElement('div'));  // di luar body agar tidak disembunyikan layar kunci
+  d.className = 'riak';
+  Object.assign(d.style, {position:'fixed', left:x - jari + 'px', top:y - jari + 'px', width:jari * 2 + 'px', height:jari * 2 + 'px',
+    borderRadius:'50%', background:t === 'gelap' ? '#0f1116' : '#fafaf8', zIndex:20, pointerEvents:'none'});
+  d.animate([{transform:'scale(0)'}, {transform:'scale(1)'}], {duration:450, easing:'ease-in'}).onfinish = () => {
+    document.documentElement.classList.add('ganti');
+    pasangTema(t);
+    d.animate([{opacity:1}, {opacity:0}], {duration:250, fill:'forwards'}).onfinish = () => { d.remove(); document.documentElement.classList.remove('ganti'); };
+  };
+}
 
 // sinkron: satu baris per akun; kolom versi mencegah perangkat lama menimpa data yang lebih baru
 const KOTOR = K + 'BelumTerkirim', VERSI = K + 'Versi';
