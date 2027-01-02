@@ -9,25 +9,25 @@
  "theme_color": "#0b1630",
  "icons": [
   {
-   "src": "icon-penuh-192.png",
+   "src": "icon-besar-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-penuh-192.png",
+   "src": "icon-besar-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "maskable"
   },
   {
-   "src": "icon-penuh-512.png",
+   "src": "icon-besar-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-penuh-512.png",
+   "src": "icon-besar-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
