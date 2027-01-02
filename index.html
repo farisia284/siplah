@@ -83,6 +83,14 @@ td.aksi{padding:0 4px}
 .batang i{display:block;height:12px;border-radius:0 4px 4px 0;background:#7c9fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .batang .kel i{background:#1d47c8}
 .catatan{font-size:13px;color:var(--teks2);margin:4px 0 0}
+.besar{margin:0 0 6px;font-size:13px;color:var(--teks2)}
+.besar b{font-size:28px;color:var(--teks);margin-right:4px}
+.besar.minus b{color:var(--bahaya)}
+.meter{height:14px;border-radius:99px;background:var(--lembut);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--aksen);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.meter.lebih i{background:var(--bahaya)}
+.grup h3.sub{display:flex;justify-content:space-between;gap:8px}
+.batang b small{display:block;font-weight:400;color:var(--teks2)}
 .tiga{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
 .tiga .kartu form{display:grid;grid-template-columns:1fr 112px auto;gap:8px;margin-top:12px}
 .tiga .kartu form input{width:100%}
@@ -113,18 +121,28 @@ dialog form{display:grid;gap:12px}
 .kaki-dialog .kiri{margin-right:auto}
 .bawah{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:16px;border-top:1px solid var(--garis)}
 @media(max-width:600px){.bar select{flex-basis:100%}body{padding:0 12px 88px}form#f{grid-template-columns:1fr 1fr}form#f>label:nth-of-type(-n+5){grid-column:1/-1}.angka3{grid-template-columns:1fr;gap:8px}.tombol .utama{flex:1;min-width:0}}
-@media screen and (max-width:600px){
+@media screen{
   #transaksi thead{display:none}
   #transaksi table,#transaksi tbody,#transaksi tfoot{display:block}
-  #transaksi tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 8px;border:1px solid var(--garis);border-radius:8px;padding:10px 12px;margin-bottom:8px}
-  #transaksi td{display:block;height:auto;padding:0;border:0;text-align:left}
+  #transaksi tr{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:6px 8px;align-items:center;border:1px solid var(--garis);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+  #transaksi tr.buka,#transaksi tfoot tr.buka{grid-template-columns:1fr 1fr 1fr}
+  #transaksi td{display:block;height:auto;padding:0;border:0;text-align:left;min-width:0}
+  #transaksi tr:not(.buka) td:not(.inti,.tombolLipat){display:none}
   #transaksi td[data-l]::before{content:attr(data-l);display:block;color:var(--teks2);font-weight:400;font-size:12px}
-  #transaksi td.no{grid-column:1/-1;font-weight:600}
-  #transaksi td.no::before{content:'Nomor '}
-  #transaksi td.no+td,#transaksi tfoot td.kiri,#transaksi td.kosong{grid-column:1/-1;font-weight:600}
-  #transaksi td.aksi{grid-column:1/-1;display:flex;justify-content:flex-end}
-  #transaksi td.aksi:empty{display:none}
+  #transaksi td.kiri{font-weight:600;white-space:normal;grid-column:1;grid-row:1}
+  #transaksi tr.buka td.kiri{grid-column:1/3}
+  #transaksi tr:not(.buka) td.total{grid-column:2;grid-row:1;text-align:right}
+  #transaksi td.tombolLipat{grid-column:3;grid-row:1;justify-self:end}
+  #transaksi tr.buka td.no{display:none}
+  #transaksi td.nihil{display:none!important}
+  #transaksi td.aksi{grid-column:1/-1;display:flex;gap:8px}
+  #transaksi td.aksi button{flex:1;margin:0}
+  #transaksi td.kosong{display:block!important;grid-column:1/-1;text-align:center}
   #transaksi tfoot tr{background:var(--lembut)}
+  #transaksi tfoot td{background:none}
+  .lipat{width:44px;height:44px;min-height:44px;padding:0;border:0;background:none;color:var(--teks2);font-size:18px}
+  .lipat::before{content:'\25BE';display:inline-block}
+  .buka .lipat::before,.lipat[aria-expanded=true]::before{transform:rotate(180deg)}
 }
 body.terkunci>:not(#kunci,#tanya,#muat,.sketsa){display:none!important}
 body.terkunci{min-height:100vh;min-height:100dvh;display:grid;align-content:safe center;justify-content:center;grid-template-columns:min(400px,100%);padding:16px 20px;background-image:linear-gradient(rgb(46 111 255/.07) 1px,transparent 1px),linear-gradient(90deg,rgb(46 111 255/.07) 1px,transparent 1px);background-size:28px 28px}
@@ -155,7 +173,6 @@ input,select,button{border-radius:10px}
 #awal,.angka3 b{letter-spacing:-.02em}
 .batang i{background-image:repeating-linear-gradient(135deg,rgb(255 255 255/.32) 0 1.5px,transparent 1.5px 6px)}
 button:active{transform:scale(.97)}
-#putar{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:5;border:0;border-radius:99px;background:var(--teks);color:var(--bg);padding:8px 20px;box-shadow:0 16px 40px -12px rgb(2 6 23/.4)}
 .sketsa{position:absolute;overflow:visible;pointer-events:none;fill:none;stroke:var(--pensil);z-index:4}
 .sketsa text{fill:none;stroke-width:.6;white-space:pre}
 /* penyempurnaan tampilan: hanya layar, cetak tidak ikut berubah */
@@ -220,22 +237,10 @@ dialog h2{font-size:18px}
 .kaki-dialog button{min-width:96px}
 .hari button{border-radius:8px}
 }
-@media screen and (min-width:601px){
-#transaksi .wrap{max-height:70vh;overflow:auto}
-#transaksi thead th{position:sticky;top:0;z-index:1}
-#transaksi tfoot td{position:sticky;bottom:0}
-}
 @media screen and (max-width:600px){
 .kartu{padding:16px 14px}
 .kepala>div{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 .kepala>div>button{flex:1}
-#transaksi tr{border-radius:12px;padding:12px;gap:10px 8px;background:var(--kartu)}
-#transaksi td.no{padding-bottom:8px;border-bottom:1px solid var(--garis)}
-#transaksi td.aksi{gap:8px}
-#transaksi td.aksi button+button{margin:0}
-#transaksi td.aksi button{flex:1}
-#transaksi tfoot tr{background:var(--lembut)}
-#transaksi tfoot td{background:none}
 .tiga .kartu form{grid-template-columns:1fr 1fr}
 .tiga .kartu form input[name=ket]{grid-column:1/-1}
 .kaki-dialog button{flex:1}
@@ -271,7 +276,9 @@ button.tema{width:44px;height:44px;padding:0;display:grid;place-items:center}
 #kunci .tema{position:absolute;top:8px;right:8px}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media print{
-  .sketsa,#putar{display:none!important}
+  .sketsa,#tab,.grup-anak-tombol{display:none!important}
+  #transaksi td.tombolLipat{display:none}
+  tr.induk{display:none}
   .kartu{box-shadow:none;opacity:1!important}
   @page{size:A4 landscape;margin:12mm}
   body{background:#fff;padding:0;max-width:none;line-height:1.3}
@@ -293,6 +300,33 @@ button.tema{width:44px;height:44px;padding:0;display:grid;place-items:center}
   .duagrafik{grid-template-columns:1fr 1fr;gap:8px}
   .batang{min-height:18px;font-size:11px}
 }
+.menu{position:relative}
+.menu summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--tepi);border-radius:10px;font-size:20px;color:var(--teks);padding:0}
+.menu summary::-webkit-details-marker{display:none}
+.menu>div{position:absolute;right:0;top:48px;z-index:6;display:grid;min-width:180px;padding:6px;background:var(--kartu);border:1px solid var(--garis);border-radius:12px;box-shadow:0 12px 32px rgb(0 0 0/.25)}
+.menu>div button{text-align:left}
+.bar select{min-width:0}
+#tab{display:none}
+@media screen{
+  tr.anak:not(.tampak){display:none}
+  tr.induk td{font-weight:600}
+  tr.induk .lipat{width:auto;padding:0 8px;font-size:13px}
+  .tiga form:not(.buka){display:none}
+  .tiga .tambahBaru{width:100%;margin-top:12px}
+}
+@media screen and (max-width:899px){
+  body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  body[data-tab=ringkasan] :is(#daftar,#transaksi),body[data-tab=belanja] :is(#ringkasanKartu,.duagrafik,#transaksi,.bawah),body[data-tab=transaksi] :is(#ringkasanKartu,.duagrafik,#daftar,.bawah){display:none}
+  #tab{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--kartu);border-top:1px solid var(--garis);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px}
+  #tab button{display:grid;justify-items:center;gap:2px;border:0;background:none;color:var(--teks2);font-size:12px;min-height:52px;padding:4px}
+  #tab button[aria-current=page]{background:var(--pilih);color:var(--aksen);font-weight:700}
+  #tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+}
+@media screen and (min-width:900px){
+  #utama{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;align-items:start}
+  #kolomKiri{min-width:0}
+  #kolomKiri .angka3{grid-template-columns:1fr}
+}
 /* sentuhan: tanpa kotak sorot bawaan HP, umpan balik mengikuti sudut tumpul tombol */
 *{-webkit-tap-highlight-color:transparent}
 .ganti *{transition:none!important}
@@ -312,7 +346,7 @@ button.tema{width:44px;height:44px;padding:0;display:grid;place-items:center}
 @media print{#muat{display:none}}
 </style>
 </head>
-<body class="terkunci">
+<body class="terkunci" data-tab="ringkasan">
 <div id="muat" aria-hidden="true"><div><i></i></div></div>
 <form id="kunci" class="kartu" autocomplete="off">
   <button type="button" class="teks tema" aria-label="Mode gelap" aria-pressed="false"><svg class="bulan" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="matahari" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></button>
@@ -350,15 +384,19 @@ button.tema{width:44px;height:44px;padding:0;display:grid;place-items:center}
 </form>
 <div class="bar">
   <select id="lap" aria-label="Pilih laporan"></select>
-  <button type="button" class="teks" id="ubahNama">Ubah nama</button>
   <button type="button" id="baru">Laporan baru</button>
-  <button type="button" class="teks bahaya" id="hapusLap">Hapus laporan</button>
+  <details class="menu" id="menuLap"><summary aria-label="Menu laporan">&#8942;</summary><div>
+    <button type="button" class="teks" id="ubahNama">Ubah nama</button>
+    <button type="button" class="teks bahaya" id="hapusLap">Hapus laporan</button>
+  </div></details>
 </div>
 <h2 id="judulCetak"></h2>
 <nav id="sumber" aria-label="Sumber dana"></nav>
 <p id="cetakSumber"></p>
 
-<section class="kartu">
+<main id="utama">
+<div id="kolomKiri">
+<section class="kartu" id="ringkasanKartu">
   <div class="kepala"><h2 id="namaSumber"></h2><div><button type="button" class="teks" id="aturSumber">Ubah sumber dana</button> <button type="button" class="utama" id="tambahTrx">+ Tambah transaksi</button></div></div>
   <div class="angka3">
     <label>Uang SD awal (Rp)<input id="awal" class="uang" inputmode="numeric" placeholder="0"></label>
@@ -378,8 +416,15 @@ button.tema{width:44px;height:44px;padding:0;display:grid;place-items:center}
 
 <div class="tiga" id="daftar"></div>
 
+<div class="bawah">
+  <button type="button" id="unduh">Unduh cadangan</button>
+  <button type="button" id="pulih">Pulihkan cadangan</button>
+  <input type="file" id="file" accept=".json" hidden>
+</div>
+</div>
+
 <section class="kartu" id="transaksi">
-  <div class="kepala"><h2>Transaksi SIPLah</h2><button type="button" id="cetak">Cetak / PDF</button></div>
+  <div class="kepala"><h2>Transaksi SIPLah</h2><div><button type="button" id="cetak">Cetak / PDF</button> <button type="button" class="utama" id="tambahTrx2">+ Tambah transaksi</button></div></div>
   <div class="wrap" tabindex="0" role="region" aria-label="Tabel transaksi, angka dalam rupiah"><table>
     <thead><tr><th>No</th><th class="kiri">Tanggal, barang</th><th>Harga</th><th>PPN</th><th>PPh 22</th><th>Penanganan</th><th>Jasa admin</th><th>Total potongan</th><th>Pengembalian</th><th class="aksi">Aksi</th></tr></thead>
     <tbody id="isi"></tbody>
@@ -387,13 +432,13 @@ button.tema{width:44px;height:44px;padding:0;display:grid;place-items:center}
   </table></div>
 </section>
 
-<div class="bawah">
-  <button type="button" id="unduh">Unduh cadangan</button>
-  <button type="button" id="pulih">Pulihkan cadangan</button>
-  <input type="file" id="file" accept=".json" hidden>
-</div>
+</main>
 
-<button type="button" id="putar" aria-label="Putar ulang animasi">&#8635; Putar ulang</button>
+<nav id="tab" aria-label="Bagian aplikasi">
+  <button type="button" data-tab="ringkasan" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg>Ringkasan</button>
+  <button type="button" data-tab="belanja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 14H5zM9 7a3 3 0 0 1 6 0"/></svg>Belanja Lain</button>
+  <button type="button" data-tab="transaksi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Transaksi</button>
+</nav>
 
 <dialog id="dlgForm" aria-labelledby="judulForm">
 <form id="f">
@@ -593,6 +638,24 @@ function pratinjau(){
   document.getElementById('hasil').innerHTML = `<span>Total potongan <b>${rp(t)}</b></span>` + (h ? `<span>Pengembalian <b>${rp(h - t)}</b></span>` : '');
 }
 
+// baris dengan keterangan sama digabung di layar; data dan hasil cetak tetap per baris
+const terbuka = new Set();
+function gabung(a){
+  const g = new Map();
+  a.forEach((x,i) => { const nama = x.ket.trim().toLowerCase(); if (!g.has(nama)) g.set(nama, []); g.get(nama).push(i); });
+  return [...g];
+}
+console.assert(gabung([{ket:'Lem'},{ket:'Perangko'},{ket:'perangko '}]).map(x => x[1].length).join() === '1,2', 'gabung belanja salah');
+function barisBelanja(k, a){
+  const baris = (x, i, kelas) => `<tr class="${kelas}"><td class="kiri">${esc(x.ket)}</td><td>${rp(x.n)}</td><td class="aksi"><button type="button" class="teks" data-k="${k}" data-ubah="${i}" aria-label="Ubah ${esc(x.ket)}">Ubah</button><button type="button" class="teks bahaya" data-k="${k}" data-i="${i}" aria-label="Hapus ${esc(x.ket)}">Hapus</button></td></tr>`;
+  return gabung(a).map(([nama, idx]) => {
+    if (idx.length === 1) return baris(a[idx[0]], idx[0], '');
+    const kunci = k + '|' + nama, buka = terbuka.has(kunci);
+    return `<tr class="induk"><td class="kiri">${esc(a[idx[0]].ket)} ${idx.length}\u00d7</td><td>${rp(jumlah(idx.map(i => a[i])))}</td><td class="aksi"><button type="button" class="teks lipat" data-grup="${esc(kunci)}" aria-expanded="${buka}">Rincian </button></td></tr>` +
+      idx.map(i => baris(a[i], i, buka ? 'anak tampak' : 'anak')).join('');
+  }).join('');
+}
+
 function tampil(){
   const D = S();
   document.getElementById('judulCetak').textContent = L().judul;
@@ -606,8 +669,9 @@ function tampil(){
   document.getElementById('judulForm').textContent = (edit < 0 ? 'Transaksi baru, ' : 'Ubah transaksi, ') + D.nama;
   document.getElementById('awal').value = D.awal ? num(D.awal) : '';
   document.getElementById('daftar').innerHTML = Object.entries(DAFTAR).map(([k,nama]) => `<section class="kartu"><h2>${nama}</h2>
-    <div class="wrap"><table><tbody>${D[k].map((x,i) => `<tr><td class="kiri">${esc(x.ket)}</td><td>${rp(x.n)}</td><td class="aksi"><button type="button" class="teks" data-k="${k}" data-ubah="${i}" aria-label="Ubah ${esc(x.ket)}">Ubah</button><button type="button" class="teks bahaya" data-k="${k}" data-i="${i}" aria-label="Hapus ${esc(x.ket)}">Hapus</button></td></tr>`).join('')}</tbody>
+    <div class="wrap"><table><tbody>${barisBelanja(k, D[k])}</tbody>
     <tfoot><tr><td class="kiri">Total</td><td>${rp(jumlah(D[k]))}</td><td class="aksi"></td></tr></tfoot></table></div>
+    <button type="button" class="tambahBaru" data-tambah="${k}">+ Tambah</button>
     <form data-k="${k}"><input name="ket" aria-label="Keterangan ${nama}" placeholder="Keterangan" required><input name="n" class="uang" aria-label="Jumlah ${nama}" placeholder="Rp" inputmode="numeric" required><button>Tambah</button><button type="button" class="teks" data-batal hidden>Batal ubah</button></form></section>`).join('');
   grafik();
   const R = ringkasan(D);
@@ -617,35 +681,41 @@ function tampil(){
   document.getElementById('ringkas').innerHTML = [['Potongan SIPLah',R.potong], ...Object.entries(DAFTAR).map(([k,n]) => [n, jumlah(D[k])])]
     .map(([n,v]) => `<div><dt>${n}</dt><dd>${rp(v)}</dd></div>`).join('');
   document.getElementById('isi').innerHTML = D.baris.map((r,i) => `<tr>
-    <td class="no">${i+1}</td><td class="kiri">${esc(tgl(r.tanggal))}<small>${esc(r.barang)}</small></td><td data-l="Harga">${r.harga ? num(r.harga) : '-'}</td>
+    <td class="no">${i+1}</td><td class="kiri inti">${esc(tgl(r.tanggal) || 'Tanpa tanggal')}<small>${esc(r.barang || 'Transaksi ' + (i+1))}</small></td><td data-l="Harga" class="${r.harga ? '' : 'nihil'}">${r.harga ? num(r.harga) : '-'}</td>
     ${POT.map(k => `<td data-l="${LABEL[k]}">${num(r[k])}</td>`).join('')}
-    <td data-l="Total potongan"><b>${num(total(r))}</b></td><td data-l="Pengembalian">${r.harga ? num(r.harga - total(r)) : '-'}</td>
-    <td class="aksi"><button type="button" class="teks" data-ubah="${i}">Ubah</button><button type="button" class="teks bahaya" data-hapus="${i}">Hapus</button></td></tr>`).join('') ||
+    <td data-l="Total potongan" class="inti total"><b>${num(total(r))}</b></td><td data-l="Pengembalian" class="${r.harga ? '' : 'nihil'}">${r.harga ? num(r.harga - total(r)) : '-'}</td>
+    <td class="aksi"><button type="button" class="teks" data-ubah="${i}">Ubah</button><button type="button" class="teks bahaya" data-hapus="${i}">Hapus</button></td><td class="tombolLipat"><button type="button" class="lipat" aria-expanded="false" aria-label="Rincian transaksi ${i+1}"></button></td></tr>`).join('') ||
     '<tr><td colspan="10" class="kosong">Belum ada transaksi di sumber dana ini. Tekan "+ Tambah transaksi".</td></tr>';
   const jml = k => D.baris.reduce((a,r) => a + r[k], 0);
   const berharga = D.baris.filter(r => r.harga);
   const semua = D.baris.reduce((a,r) => a + total(r), 0);
-  document.getElementById('kaki').innerHTML = `<tr><td colspan="2" class="kiri">Total (Rp)</td><td data-l="Harga">${berharga.length ? num(jml('harga')) : '-'}</td>
-    ${POT.map(k => `<td data-l="${LABEL[k]}">${num(jml(k))}</td>`).join('')}<td data-l="Total potongan">${num(semua)}</td>
-    <td data-l="Pengembalian">${berharga.length ? num(berharga.reduce((a,r) => a + r.harga - total(r), 0)) : '-'}</td><td class="aksi"></td></tr>`;
+  document.getElementById('kaki').innerHTML = `<tr><td colspan="2" class="kiri inti">Total (Rp)</td><td class="${berharga.length ? '' : 'nihil'}" data-l="Harga">${berharga.length ? num(jml('harga')) : '-'}</td>
+    ${POT.map(k => `<td data-l="${LABEL[k]}">${num(jml(k))}</td>`).join('')}<td data-l="Total potongan" class="inti total">${num(semua)}</td>
+    <td data-l="Pengembalian" class="${berharga.length ? '' : 'nihil'}">${berharga.length ? num(berharga.reduce((a,r) => a + r.harga - total(r), 0)) : '-'}</td><td class="aksi"></td><td class="tombolLipat"><button type="button" class="lipat" aria-expanded="false" aria-label="Rincian total"></button></td></tr>`;
 }
 
 const batang = (nama, n, maks, kelas = '', teks = rp(n)) =>
   `<div class="batang"><span>${esc(nama)}</span><div class="${kelas}"><i style="width:${maks ? n / maks * 100 : 0}%"></i></div><b>${teks}</b></div>`;
 function grafik(){
-  const semua = L().sumber.map(x => ({x, keluar: ringkasan(x).keluar}));
-  const maks = Math.max(0, ...semua.flatMap(s => [s.x.awal, s.keluar]));
-  document.getElementById('grafikDana').innerHTML = semua.map(({x, keluar}) => `<div class="grup"><h3>${esc(x.nama)}</h3>
-    ${batang('Dana masuk', x.awal, maks)}${batang('Dana keluar', keluar, maks, 'kel')}
-    <p class="catatan">${!x.awal ? 'Uang SD awal belum diisi.' : keluar > x.awal ? 'Kurang ' + rp(keluar - x.awal) : 'Sisa ' + rp(x.awal - keluar)}</p></div>`).join('');
-  const D = S(), total_ = ringkasan(D).keluar;
-  const pos = [...[['PPN','ppn'],['PPh 22','pph'],['Penanganan','tangan'],['Jasa admin','admin']].map(([n,k]) => [n, D.baris.reduce((a,r) => a + r[k], 0)]),
-    ...Object.entries(DAFTAR).map(([k,n]) => [n, jumlah(D[k])])].filter(p => p[1]).sort((a,b) => b[1] - a[1]);
+  document.getElementById('grafikDana').innerHTML = L().sumber.map(x => {
+    const keluar = ringkasan(x).keluar, pakai = x.awal ? Math.round(keluar / x.awal * 100) : 0, lebih = x.awal && keluar > x.awal;
+    return `<div class="grup"><h3>${esc(x.nama)}</h3>${x.awal
+      ? `<p class="besar${lebih ? ' minus' : ''}"><b>${pakai}%</b> terpakai</p><div class="meter${lebih ? ' lebih' : ''}" role="img" aria-label="${pakai}% dana terpakai"><i style="width:${Math.min(100, pakai)}%"></i></div>
+         <p class="catatan">${rp(keluar)} dari ${rp(x.awal)}. ${lebih ? 'Kurang ' + rp(keluar - x.awal) : 'Sisa ' + rp(x.awal - keluar)}</p>`
+      : '<p class="catatan">Uang SD awal belum diisi.</p>'}</div>`;
+  }).join('');
+  const D = S(), semua = ringkasan(D).keluar;
+  const kelompok = [['Potongan SIPLah', POT.map(k => [LABEL[k], D.baris.reduce((a,r) => a + r[k], 0)])],
+    ['Belanja offline', Object.entries(DAFTAR).map(([k,n]) => [n, jumlah(D[k])])]];
   document.getElementById('judulKeluar').textContent = 'Rincian pengeluaran ' + D.nama;
-  document.getElementById('grafikKeluar').innerHTML = pos.length
-    ? `<div class="grup">${pos.map(([n,v]) => batang(n, v, pos[0][1], 'kel', rp(v))).join('')}<p class="catatan">Total ${rp(total_)}. Terbesar: ${esc(pos[0][0])}, ${Math.round(pos[0][1] / total_ * 100)}% dari pengeluaran.</p></div>`
+  document.getElementById('grafikKeluar').innerHTML = semua
+    ? kelompok.map(([judul, pos]) => {
+        const isi = pos.filter(p => p[1]).sort((a,b) => b[1] - a[1]), sub = isi.reduce((a,p) => a + p[1], 0);
+        return sub ? `<div class="grup"><h3 class="sub"><span>${judul}</span><span>${rp(sub)}</span></h3>${isi.map(([n,v]) => batang(n, v, semua, 'kel', `${rp(v)} <small>${persen(v, semua)}</small>`)).join('')}</div>` : '';
+      }).join('') + `<p class="catatan">Persen dari total pengeluaran ${rp(semua)}.</p>`
     : '<p class="catatan">Belum ada pengeluaran di sumber dana ini.</p>';
 }
+const persen = (v, t) => v / t < .01 ? '<1%' : Math.round(v / t * 100) + '%';
 
 function kosongkan(){ f.reset(); setTanggal(''); edit = -1; document.getElementById('simpan').textContent = 'Simpan'; document.getElementById('judulForm').textContent = 'Transaksi baru, ' + S().nama; pratinjau(); }
 
@@ -665,6 +735,13 @@ f.addEventListener('submit', e => {
   if (!total(r)) return beri('Isi harga atau minimal satu potongan.');
   if (edit < 0) S().baris.push(r); else S().baris[edit] = r;
   simpan(); dlgForm.close(); kosongkan(); tampil();
+});
+
+// ketuk kartu transaksi untuk membuka rincian
+document.querySelector('#transaksi table').addEventListener('click', e => {
+  const tr = e.target.closest('tr');
+  if (!tr || tr.querySelector('.kosong') || e.target.closest('button:not(.lipat)')) return;
+  tr.querySelector('.lipat')?.setAttribute('aria-expanded', tr.classList.toggle('buka'));
 });
 
 document.getElementById('isi').addEventListener('click', async e => {
@@ -691,7 +768,7 @@ document.getElementById('ubahNama').onclick = async () => {
   if (n && n.trim()) { L().judul = n.trim(); simpan(); tampil(); }
 };
 const dlgForm = document.getElementById('dlgForm');
-document.getElementById('tambahTrx').onclick = () => { kosongkan(); dlgForm.showModal(); };
+document.getElementById('tambahTrx').onclick = document.getElementById('tambahTrx2').onclick = () => { kosongkan(); dlgForm.showModal(); };
 document.getElementById('batal').onclick = () => dlgForm.close();
 dlgForm.addEventListener('close', () => { if (!dlgForm.open) kosongkan(); });
 document.getElementById('cetak').onclick = () => print();
@@ -735,9 +812,16 @@ daftar.addEventListener('submit', e => {
   simpan(); tampil();
 });
 daftar.addEventListener('click', async e => {
-  const {k, i, ubah} = e.target.dataset;
+  const {k, i, ubah, grup, tambah} = e.target.dataset;
+  if (grup !== undefined) { terbuka.has(grup) ? terbuka.delete(grup) : terbuka.add(grup); return tampil(); }
+  if (tambah !== undefined) {
+    const form = daftar.querySelector(`form[data-k="${tambah}"]`);
+    form.classList.add('buka'); e.target.hidden = true;
+    return form.elements.ket.focus();
+  }
   if (ubah !== undefined) {  // isi form di bawah tabel; tampil() setelah simpan atau batal mengembalikannya
     const form = daftar.querySelector(`form[data-k="${k}"]`), x = S()[k][ubah];
+    form.classList.add('buka'); daftar.querySelector(`[data-tambah="${k}"]`).hidden = true;
     form.dataset.i = ubah; form.elements.ket.value = x.ket; form.elements.n.value = num(x.n);
     form.querySelector('button:not([type])').textContent = 'Simpan'; form.querySelector('[data-batal]').hidden = false;
     return form.elements.ket.focus();
@@ -921,7 +1005,7 @@ $('lupa').onclick = async () => {
 
 // animasi "sketsa pensil": kerangka digambar biru, angka dihitung dari nol, lalu UI asli mengisi
 const JEDA = 450, TEMPO = 1.3;  // JEDA = jarak antar kartu (ms); TEMPO > 1 lebih lambat
-const BLOK = '.atas,.bar,#sumber,main-kartu,.duagrafik>.kartu,.tiga>.kartu,.bawah'.replace('main-kartu', 'body>section.kartu');
+const BLOK = '.atas,.bar,#sumber,#ringkasanKartu,.duagrafik>.kartu,.tiga>.kartu,#transaksi,.bawah';
 const NS = 'http://www.w3.org/2000/svg', ANGKA = /^(-?(?:Rp)?)(\d{1,3}(?:\.\d{3})*|\d+)$/;
 let lapisan = [], gerak = [], waktu = [], bingkai = [];
 function henti(){
@@ -985,12 +1069,19 @@ function putar(){
   scrollTo(0, 0);
   [...document.querySelectorAll(BLOK)].filter(e => e.getClientRects().length).forEach((e,i) => sketsa(e, i * JEDA));
 }
-$('putar').onclick = putar;
+// menu laporan menutup setelah dipilih atau saat mengetuk di luar
+addEventListener('click', e => { const m = $('menuLap'); if (m.open && !e.target.closest('summary')) m.open = false; });
+$('tab').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  henti(); document.body.dataset.tab = b.dataset.tab; scrollTo(0, 0);
+  $('tab').querySelectorAll('button').forEach(x => x === b ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
+});
 addEventListener('resize', henti);
 addEventListener('beforeprint', henti);
 // hasil cetak tetap seperti dulu: tabel transaksi di atas grafik
 addEventListener('beforeprint', () => document.querySelector('.duagrafik').before($('transaksi')));
-addEventListener('afterprint', () => $('daftar').after($('transaksi')));
+addEventListener('afterprint', () => $('utama').append($('transaksi')));
 layarKunci();
 
 // tampilan saja: angka utama memudar masuk saat nilainya berubah
